@@ -53,6 +53,9 @@ new #[Layout('layouts.app')] class extends Component
         // Date & Time Tools
         'unix-timestamp-converter' => 'tools.date-time-tools.unix-timestamp-converter',
         'timestamp-converter' => 'tools.date-time-tools.timestamp-converter',
+
+        //PFD Tools
+        'pdf-compressor' => 'tools.pdf.pdf-compressor'
     ];
 
     public function mount(string $slug): void
