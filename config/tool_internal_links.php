@@ -207,6 +207,10 @@ return [
             'slug generator',
             'generate a slug',
         ],
+        'lorem-ipsum-generator' => [
+            'Lorem Ipsum generator',
+            'placeholder text generator',
+        ],
     ],
 
     'character-counter' => [
@@ -220,6 +224,10 @@ return [
             'reading time calculator',
             'reading time',
         ],
+        'lorem-ipsum-generator' => [
+            'Lorem Ipsum generator',
+            'placeholder text generator',
+        ],
     ],
 
     'reading-time-calculator' => [
@@ -232,6 +240,10 @@ return [
         'character-counter' => [
             'character counter',
             'character count',
+        ],
+        'duplicate-line-remover' => [
+            'duplicate line remover',
+            'remove duplicate lines',
         ],
     ],
 
@@ -337,6 +349,10 @@ return [
             'CGPA to percentage',
             'CGPA percentage converter',
         ],
+        'construction-estimate-calculator' => [
+            'construction estimate calculator',
+            'construction cost calculator',
+        ],
     ],
 
     'cgpa-to-percentage-converter' => [
@@ -366,6 +382,38 @@ return [
         'unix-timestamp-converter' => [
             'Unix timestamp converter',
             'Unix timestamp',
+        ],
+    ],
+
+    'twitch-bits-to-usd-calculator' => [
+        'percentage-calculator' => [
+            'percentage calculator',
+            'calculate a percentage',
+        ],
+    ],
+
+    'tattoo-price-calculator' => [
+            'percentage-calculator' => [
+                'Percentage Calculator',
+                'percentage difference',
+            ],
+    ],
+
+    'construction-estimate-calculator' => [
+            'percentage-calculator' => [
+                'percentage-based contingency',
+                'markup allowance',
+            ],
+    ],    
+
+    'pdf-compressor' => [
+        'percentage-calculator' => [
+            'percentage reduction',
+            'percentage reduction in file size',
+        ],
+        'word-counter' => [
+            'count the extracted text',
+            'Word Counter',
         ],
     ],
 

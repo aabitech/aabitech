@@ -130,6 +130,27 @@ new #[Layout('layouts.app')] class extends Component
             ->get();
     }
 
+     /**
+     * Related tools from the same category.
+     */
+    #[Computed]
+    public function allRelatedTools()
+    {
+        if (! $this->tool) {
+            return collect();
+        }
+
+        return Tool::query()
+            ->where('status', true)
+            ->where('category_id', $this->tool->category_id)
+            ->whereKeyNot($this->tool->id)
+            ->orderByDesc('is_popular')
+            ->orderByDesc('is_featured')
+            ->orderBy('sort_order')
+            ->orderBy('name')
+            ->limit(6)
+            ->get();
+    }
     /**
      * Other active categories.
      */
@@ -817,7 +838,7 @@ new #[Layout('layouts.app')] class extends Component
             RELATED TOOLS
         ============================================================= --}}
 
-        @if ($this->relatedTools->isNotEmpty())
+        @if ($this->allRelatedTools->isNotEmpty())
 
             <section class="border-t border-slate-200 bg-slate-50">
 
@@ -867,7 +888,7 @@ new #[Layout('layouts.app')] class extends Component
 
                     <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
-                        @foreach ($this->relatedTools as $relatedTool)
+                        @foreach ($this->allRelatedTools as $relatedTool)
 
                             <a
                                 wire:key="related-tool-{{ $relatedTool->id }}"
