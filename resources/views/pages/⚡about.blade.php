@@ -642,6 +642,107 @@ new #[Layout('layouts.app')] class extends Component
 
         </section>
 
+        {{-- ============================================================
+            FOLLOW AABITECH
+        ============================================================= --}}
+        <section class="border-t border-slate-200 bg-white">
+            <div class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+
+                <div class="text-center">
+                    <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">
+                        Stay connected
+                    </p>
+
+                    <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+                        Follow AabiTech
+                    </h2>
+
+                    <p class="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600">
+                        Connect with us for new tools, developer resources, open-source
+                        projects and updates as AabiTech grows.
+                    </p>
+                </div>
+
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+
+                    {{-- GitHub --}}
+                    <a href="https://github.com/aabitech"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="AabiTech on GitHub"
+                        class="inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-400 hover:bg-slate-50 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.75 1.76 3.44 1.34.1-.72.4-1.21.72-1.49-2.47-.28-5.06-1.24-5.06-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3.01 0 4.27-2.6 5.21-5.08 5.49.4.35.76 1.02.76 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
+                        </svg>
+                        GitHub
+                    </a>
+
+                    {{-- LinkedIn --}}
+                    <a href="https://www.linkedin.com/company/aabi-tech/home/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="AabiTech on LinkedIn"
+                        class="inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M20.45 20.45h-3.56v-5.58c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.68H9.35V8.98h3.42v1.57h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.45v6.3ZM5.34 7.42a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V8.98h3.56v11.47ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.44c.98 0 1.79-.77 1.79-1.72V1.72C24 .77 23.21 0 22.22 0Z"/>
+                        </svg>
+                        LinkedIn
+                    </a>
+
+                    {{-- X --}}
+                    <a href="https://x.com/aabitech"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="AabiTech on X"
+                        class="inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-400 hover:bg-slate-50 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.4L5.57 22H2.44l7.25-8.29L1.8 2h6.4l4.43 6.76L18.9 2Zm-1.1 18h1.73L7.27 3.89H5.41L17.8 20Z"/>
+                        </svg>
+                        X
+                    </a>
+
+                    {{-- YouTube --}}
+                    <a href="https://www.youtube.com/@CSwithSirIqbal"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="CS with Sir Iqbal on YouTube"
+                        class="inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-red-300 hover:bg-red-50 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.55 3.56 12 3.56 12 3.56s-7.55 0-9.4.52A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.85.52 9.4.52 9.4.52s7.55 0 9.4-.52a3 3 0 0 0 2.1-2.12A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/>
+                        </svg>
+                        YouTube
+                    </a>
+
+                    {{-- Facebook --}}
+                    <a href="https://web.facebook.com/profile.php?id=61591616891693"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="AabiTech on Facebook"
+                        class="inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.18 10.13 24v-8.44H7.08v-3.49h3.05V9.4c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.88v2.29h3.32l-.53 3.49h-2.79V24C19.61 23.18 24 18.1 24 12.07Z"/>
+                        </svg>
+                        Facebook
+                    </a>
+
+                    {{-- Instagram --}}
+                    <a href="https://instagram.com/aabitech2026"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="AabiTech on Instagram"
+                        class="inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-pink-300 hover:bg-pink-50 hover:text-pink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="5"/>
+                            <circle cx="12" cy="12" r="4"/>
+                            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                        </svg>
+                        Instagram
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
 
         {{-- ============================================================
             EXPLORE
