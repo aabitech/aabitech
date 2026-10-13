@@ -102,6 +102,7 @@ new #[Layout('layouts.app')] class extends Component
             >
                 <a
                     href="{{ route('home') }}"
+                    title="Home"
                     wire:navigate
                     class="transition-colors hover:text-indigo-600"
                 >
@@ -123,6 +124,7 @@ new #[Layout('layouts.app')] class extends Component
 
                 <a
                     href="{{ route('tools') }}"
+                    title="Tools"
                     wire:navigate
                     class="transition-colors hover:text-indigo-600"
                 >
@@ -355,6 +357,7 @@ new #[Layout('layouts.app')] class extends Component
 
                         <a
                             href="{{ route('tools.tool', ['slug' => $tool->slug]) }}"
+                            title="{{ $tool->name }}"
                             wire:navigate
                             wire:key="category-tool-{{ $tool->id }}"
                             class="group flex min-h-[190px] flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"
@@ -676,6 +679,7 @@ new #[Layout('layouts.app')] class extends Component
 
                     <a
                         href="{{ route('tools') }}"
+                        title="View all tools"
                         wire:navigate
                         class="inline-flex shrink-0 items-center text-sm font-semibold text-indigo-600 transition hover:text-indigo-800"
                     >
@@ -705,6 +709,7 @@ new #[Layout('layouts.app')] class extends Component
 
                         <a
                             href="{{ route('tools.category', ['slug' => $relatedCategory->slug]) }}"
+                            title="{{ $relatedCategory->name }}"
                             wire:navigate
                             wire:key="related-category-{{ $relatedCategory->id }}"
                             class="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-sm"
@@ -916,6 +921,7 @@ new #[Layout('layouts.app')] class extends Component
 
                 <a
                     href="{{ route('tools') }}"
+                    title="Browse All Tools"
                     wire:navigate
                     class="inline-flex h-11 items-center justify-center rounded-xl bg-slate-950 px-6 text-sm font-semibold text-white transition hover:bg-slate-800"
                 >
@@ -924,6 +930,7 @@ new #[Layout('layouts.app')] class extends Component
 
                 <a
                     href="{{ route('home') }}"
+                    title="Home"
                     wire:navigate
                     class="inline-flex h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-6 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50"
                 >

@@ -58,12 +58,12 @@
         SKIP LINK
     ========================================================== --}}
 
-    <a
+    {{-- <a
         href="#main-content"
         class="sr-only z-[100] rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 focus:ring-offset-slate-950"
     >
         Skip to main content
-    </a>
+    </a> --}}
 
     {{-- =========================================================
         HEADER
@@ -96,6 +96,7 @@
 
                 <a
                     href="{{ route('home') }}"
+                    title="AABI Tech"
                     wire:navigate
                     class="group flex shrink-0 items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
                     aria-label="AabiTech Home"
@@ -122,6 +123,7 @@
 
                     <a
                         href="{{ route('home') }}"
+                        title="Home"
                         wire:navigate
                         @class([
                             'inline-flex h-10 items-center rounded-lg px-3.5 text-[14px] font-semibold tracking-[-0.01em] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950',
@@ -212,6 +214,7 @@
 
                                 <a
                                     href="{{ route('tools') }}"
+                                    title="View Tools"
                                     wire:navigate
                                     @click="toolsOpen = false"
                                     class="cursor-pointer text-[11px] font-semibold text-blue-400 transition-colors hover:text-blue-300"
@@ -224,6 +227,7 @@
                                 @forelse ($popularTools as $tool)
                                     <a
                                         href="{{ route('tools.tool', ['slug' => $tool->slug]) }}"
+                                        title="{{ $tool->name }}"
                                         wire:navigate
                                         @click="toolsOpen = false"
                                         class="group flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 transition-all hover:bg-blue-950/50 focus-visible:bg-blue-950/50 focus-visible:outline-none"
@@ -276,6 +280,7 @@
                                 @empty
                                     <a
                                         href="{{ route('tools') }}"
+                                        title="All Tools"
                                         wire:navigate
                                         @click="toolsOpen = false"
                                         class="flex cursor-pointer items-center gap-3 rounded-xl px-3 py-3 text-[13px] font-medium text-slate-300 hover:bg-blue-950/50"
@@ -288,6 +293,7 @@
                             <div class="mt-2 border-t border-white/[0.07] pt-2">
                                 <a
                                     href="{{ route('tools') }}"
+                                    title="All Tools"
                                     wire:navigate
                                     @click="toolsOpen = false"
                                     class="flex cursor-pointer items-center justify-center rounded-xl bg-white/[0.05] px-3 py-2.5 text-[12px] font-semibold text-slate-300 transition-all hover:bg-blue-950/60 hover:text-blue-200"
@@ -368,6 +374,7 @@
                                 @foreach ($navCategories as $category)
                                     <a
                                         href="{{ route('tools.category', ['slug' => $category->slug]) }}"
+                                        title="{{ $category->name }}"
                                         wire:navigate
                                         @click="categoriesOpen = false"
                                         class="group flex min-w-0 cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 transition-all hover:bg-blue-950/50 focus-visible:bg-blue-950/50 focus-visible:outline-none"
@@ -414,6 +421,7 @@
 
                     <a
                         href="{{ route('about') }}"
+                        title="About Us"
                         wire:navigate
                         @class([
                             'inline-flex h-10 items-center rounded-lg px-3.5 text-[14px] font-semibold tracking-[-0.01em] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950',
@@ -510,6 +518,7 @@
                 >
                     <a
                         href="{{ route('home') }}"
+                        title="Home"
                         wire:navigate
                         @click="mobileMenuOpen = false"
                         @class([
@@ -526,6 +535,7 @@
 
                     <a
                         href="{{ route('tools') }}"
+                        title="All Tools"
                         wire:navigate
                         @click="mobileMenuOpen = false"
                         @class([
@@ -549,6 +559,7 @@
                     @foreach ($popularTools as $tool)
                         <a
                             href="{{ route('tools.tool', ['slug' => $tool->slug]) }}"
+                            title="{{ $tool->name }}"
                             wire:navigate
                             @click="mobileMenuOpen = false"
                             class="flex min-h-10 cursor-pointer items-center gap-3 rounded-lg px-3.5 text-[13px] font-medium text-slate-300 transition-colors hover:bg-blue-950/60 hover:text-blue-200"
@@ -586,6 +597,7 @@
                     @foreach ($navCategories as $category)
                         <a
                             href="{{ route('tools.category', ['slug' => $category->slug]) }}"
+                            title="{{ $category->name }}"
                             wire:navigate
                             @click="mobileMenuOpen = false"
                             class="flex min-h-10 cursor-pointer items-center gap-3 rounded-lg px-3.5 text-[13px] font-medium text-slate-300 transition-colors hover:bg-blue-950/60 hover:text-blue-200"
@@ -616,6 +628,7 @@
 
                     <a
                         href="{{ route('about') }}"
+                        title="About Us"
                         wire:navigate
                         @click="mobileMenuOpen = false"
                         @class([
@@ -632,6 +645,7 @@
 
                     <a
                         href="{{ route('contact') }}"
+                        title="Contact Us"
                         wire:navigate
                         @click="mobileMenuOpen = false"
                         @class([
@@ -682,6 +696,7 @@
                 <div class="lg:col-span-2">
                     <a
                         href="{{ route('home') }}"
+                        title="Home"
                         wire:navigate
                         class="inline-flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                         aria-label="AabiTech Home"
@@ -691,6 +706,7 @@
                             width="400"
                             height="100"
                             alt="AabiTech"
+                            title="AabiTech"
                             class="object-contain"
                             loading="lazy"
                         >
@@ -824,6 +840,7 @@
                             <li>
                                 <a
                                     href="{{ route('tools.tool', ['slug' => $tool->slug]) }}"
+                                    title="{{ $tool->name }}"
                                     wire:navigate
                                     class="inline-flex cursor-pointer items-center text-sm text-slate-400 transition-colors hover:text-blue-400"
                                 >
@@ -849,6 +866,7 @@
                         <li>
                             <a
                                 href="{{ route('home') }}"
+                                title="Home"
                                 wire:navigate
                                 class="inline-flex cursor-pointer items-center text-sm text-slate-400 transition-colors hover:text-blue-400"
                             >
@@ -859,6 +877,7 @@
                         <li>
                             <a
                                 href="{{ route('tools') }}"
+                                title="All Tools"
                                 wire:navigate
                                 class="inline-flex cursor-pointer items-center text-sm text-slate-400 transition-colors hover:text-blue-400"
                             >
@@ -869,6 +888,7 @@
                         <li>
                             <a
                                 href="{{ route('about') }}"
+                                title="About Aabi Tech"
                                 wire:navigate
                                 class="inline-flex cursor-pointer items-center text-sm text-slate-400 transition-colors hover:text-blue-400"
                             >
@@ -879,6 +899,7 @@
                         <li>
                             <a
                                 href="{{ route('contact') }}"
+                                title="Contact Us"
                                 wire:navigate
                                 class="inline-flex cursor-pointer items-center text-sm text-slate-400 transition-colors hover:text-blue-400"
                             >
@@ -889,6 +910,7 @@
                         <li>
                             <a
                                 href="{{ route('privacy-policy') }}"
+                                title="Our Privacy Focus"
                                 wire:navigate
                                 class="inline-flex cursor-pointer items-center text-sm text-slate-400 transition-colors hover:text-blue-400"
                             >
@@ -899,6 +921,7 @@
                         <li>
                             <a
                                 href="{{ route('terms') }}"
+                                title="Our Terms"
                                 wire:navigate
                                 class="inline-flex cursor-pointer items-center text-sm text-slate-400 transition-colors hover:text-blue-400"
                             >
