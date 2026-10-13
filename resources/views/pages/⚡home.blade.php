@@ -325,7 +325,28 @@ new #[Layout('layouts.app')] class extends Component
                         class="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-lg hover:shadow-slate-200/50"
                     >
                         <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-sm text-indigo-600">
-                            {{ $tool->category?->icon ?? '◆' }}
+                             @if ($tool->icon)
+
+                                <img
+                                    src="{{ asset($tool->icon) }}"
+                                    alt="{{ $tool->name }}"
+                                    loading="lazy"
+                                    title="{{ $tool->name }}"
+                                    width="36"
+                                    height="36"
+                                    class="h-9 w-auto object-contain"
+                                >
+
+                            @else
+
+                                <span
+                                    class="text-xl"
+                                    aria-hidden="true"
+                                >
+                                    ⚡
+                                </span>
+
+                            @endif
                         </div>
 
                         <h3 class="mt-5 text-lg font-semibold text-slate-900 group-hover:text-indigo-700">
@@ -549,7 +570,28 @@ new #[Layout('layouts.app')] class extends Component
                         class="group flex items-center gap-4 px-5 py-5 transition hover:bg-slate-50 sm:px-6"
                     >
                         <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-sm text-slate-600 group-hover:bg-indigo-50 group-hover:text-indigo-600">
-                            {{ $tool->category?->icon ?? '◆' }}
+                             @if ($tool->icon)
+
+                                <img
+                                    src="{{ asset($tool->icon) }}"
+                                    alt="{{ $tool->name }}"
+                                    loading="lazy"
+                                    title="{{ $tool->name }}"
+                                    width="36"
+                                    height="36"
+                                    class="h-9 w-auto object-contain"
+                                >
+
+                            @else
+
+                                <span
+                                    class="text-xl"
+                                    aria-hidden="true"
+                                >
+                                    ⚡
+                                </span>
+
+                            @endif
                         </div>
 
                         <div class="min-w-0 flex-1">

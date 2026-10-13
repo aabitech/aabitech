@@ -446,6 +446,7 @@ new #[Layout('layouts.app')] class extends Component
                                                     src="{{ asset($tool->icon) }}"
                                                     alt="{{ $tool->name }}"
                                                     loading="lazy"
+                                                    title="{{ $tool->name }}"
                                                     width="36"
                                                     height="36"
                                                     class="h-9 w-auto object-contain"
