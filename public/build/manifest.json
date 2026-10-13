@@ -27,6 +27,46 @@
     "file": "assets/instrument-sans-600-normal-B9e8oLYv.woff",
     "src": "_instrument-sans-600-normal-B9e8oLYv.woff"
   },
+  "node_modules/@wasm-zoo/qpdf/index.mjs": {
+    "file": "assets/qpdf-D2eXzd35.js",
+    "name": "qpdf",
+    "src": "node_modules/@wasm-zoo/qpdf/index.mjs",
+    "isDynamicEntry": true,
+    "assets": [
+      "assets/qpdf-core-Ca_2X1Nz.js",
+      "assets/qpdf-core-Cq5wkDul.wasm"
+    ]
+  },
+  "node_modules/@wasm-zoo/qpdf/qpdf-core.js": {
+    "file": "assets/qpdf-core-Ca_2X1Nz.js",
+    "src": "node_modules/@wasm-zoo/qpdf/qpdf-core.js"
+  },
+  "node_modules/@wasm-zoo/qpdf/qpdf-core.wasm": {
+    "file": "assets/qpdf-core-Cq5wkDul.wasm",
+    "src": "node_modules/@wasm-zoo/qpdf/qpdf-core.wasm"
+  },
+  "node_modules/pdfjs-dist/legacy/build/pdf.mjs": {
+    "file": "assets/pdf-C6QeFBdY.js",
+    "name": "pdf",
+    "src": "node_modules/pdfjs-dist/legacy/build/pdf.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/pdf-compressor.js"
+    ]
+  },
+  "node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs": {
+    "file": "assets/pdf.worker.min-Dkey6ZUl.mjs",
+    "src": "node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs"
+  },
+  "node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs?url": {
+    "file": "assets/pdf.worker.min-DKtyq4oJ.js",
+    "name": "pdf.worker.min",
+    "src": "node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs?url",
+    "isDynamicEntry": true,
+    "assets": [
+      "assets/pdf.worker.min-Dkey6ZUl.mjs"
+    ]
+  },
   "resources/css/app.css": {
     "file": "assets/app-u5YLKYaB.css",
     "name": "app",
@@ -47,5 +87,16 @@
     "name": "passkeys",
     "src": "resources/js/passkeys.js",
     "isEntry": true
+  },
+  "resources/js/pdf-compressor.js": {
+    "file": "assets/pdf-compressor-C6werNah.js",
+    "name": "pdf-compressor",
+    "src": "resources/js/pdf-compressor.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "node_modules/pdfjs-dist/legacy/build/pdf.mjs",
+      "node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs?url",
+      "node_modules/@wasm-zoo/qpdf/index.mjs"
+    ]
   }
 }
