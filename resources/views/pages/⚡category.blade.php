@@ -372,6 +372,7 @@ new #[Layout('layouts.app')] class extends Component
                                             width="36"
                                             height="36"
                                             alt="{{ $tool->name }}"
+                                            title="{{ $tool->name }}"
                                             class="h-9 w-auto object-contain"
                                         >
 
