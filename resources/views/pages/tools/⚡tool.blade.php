@@ -25,6 +25,7 @@ new #[Layout('layouts.app')] class extends Component
         'tailwind-css-to-email-safe-inline-style-converter' => 'tools.developer-tools.tailwind-css-email-converter',
         'sql-to-laravel-migration-converter' => 'tools.developer-tools.sql-to-laravel-migration-converter',
         'laravel-env-validator-diff-checker' => 'tools.developer-tools.laravel-env-validator-diff-checker',
+        'json-to-pydantic-converter' => 'tools.developer-tools.json-to-pydantic-converter',
 
         // Text Tools
         'character-counter' => 'tools.text-tools.character-counter',

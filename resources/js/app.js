@@ -31,6 +31,8 @@
 |
 */
 
+import './tools/json-to-pydantic-converter.js';
+
 document.addEventListener('click', async (event) => {
     const copyButton = event.target.closest(
         '[data-copy], [data-copy-text], [data-copy-target]'
