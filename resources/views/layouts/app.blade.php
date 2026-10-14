@@ -106,6 +106,7 @@
                         width="300"
                         height="75"
                         alt="AabiTech"
+                        title="AabiTech Logo"
                         class="object-contain transition-transform duration-200 group-hover:scale-[1.02]"
                     >
                 </a>
@@ -232,7 +233,7 @@
                                         @click="toolsOpen = false"
                                         class="group flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 transition-all hover:bg-blue-950/50 focus-visible:bg-blue-950/50 focus-visible:outline-none"
                                     >
-                                        <span
+                                        {{-- <span
                                             aria-hidden="true"
                                             class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-sm ring-1 ring-white/[0.05] transition-colors group-hover:bg-blue-900/60"
                                         >
@@ -248,18 +249,18 @@
                                             @else
                                                 <span class="text-xl">⚡</span>
                                             @endif
-                                        </span>
+                                        </span> --}}
 
                                         <span class="min-w-0 flex-1">
                                             <span class="block truncate text-[12px] font-semibold text-slate-200">
                                                 {{ $tool->name }}
                                             </span>
 
-                                            @if ($tool->short_description)
+                                            {{-- @if ($tool->short_description)
                                                 <span class="mt-0.5 block truncate text-[10px] text-slate-500">
                                                     {{ $tool->short_description }}
                                                 </span>
-                                            @endif
+                                            @endif --}}
                                         </span>
 
                                         <svg
@@ -564,7 +565,7 @@
                             @click="mobileMenuOpen = false"
                             class="flex min-h-10 cursor-pointer items-center gap-3 rounded-lg px-3.5 text-[13px] font-medium text-slate-300 transition-colors hover:bg-blue-950/60 hover:text-blue-200"
                         >
-                            <span
+                            {{-- <span
                                 aria-hidden="true"
                                 class="flex h-6 w-6 shrink-0 items-center justify-center text-sm"
                             >
@@ -580,7 +581,7 @@
                                 @else
                                     <span class="text-xl">⚡</span>
                                 @endif
-                            </span>
+                            </span> --}}
 
                             <span class="flex-1 truncate">
                                 {{ $tool->name }}

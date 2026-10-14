@@ -175,6 +175,7 @@ new #[Layout('layouts.app')] class extends Component
                             @forelse ($this->searchResults as $tool)
                                 <a
                                     href="{{ route('tools.tool', $tool->slug) }}"
+                                    title="{{ $tool->name }}"
                                     wire:navigate
                                     class="flex items-center gap-4 border-b border-slate-100 px-5 py-4 transition last:border-0 hover:bg-slate-50"
                                 >
@@ -212,6 +213,7 @@ new #[Layout('layouts.app')] class extends Component
                                 <div class="border-t border-slate-100 bg-slate-50 px-5 py-3.5">
                                     <a
                                         href="{{ route('tools') }}"
+                                        title="Browse All Tools"
                                         wire:navigate
                                         class="text-xs font-semibold text-indigo-600 hover:text-indigo-700"
                                     >
@@ -238,6 +240,7 @@ new #[Layout('layouts.app')] class extends Component
                     ] as $label => $slug)
                         <a
                             href="{{ route('tools.tool', $slug) }}"
+                            title="{{$label}}"
                             wire:navigate
                             class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium text-slate-600 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
                         >
@@ -321,6 +324,7 @@ new #[Layout('layouts.app')] class extends Component
                 @foreach ($this->featuredTools as $tool)
                     <a
                         href="{{ route('tools.tool', $tool->slug) }}"
+                        title="{{ $tool->name }}"
                         wire:navigate
                         class="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-lg hover:shadow-slate-200/50"
                     >
@@ -332,8 +336,8 @@ new #[Layout('layouts.app')] class extends Component
                                     alt="{{ $tool->name }}"
                                     loading="lazy"
                                     title="{{ $tool->name }}"
-                                    width="36"
-                                    height="36"
+                                    width="50"
+                                    height="50"
                                     class="h-9 w-auto object-contain"
                                 >
 
@@ -410,6 +414,7 @@ new #[Layout('layouts.app')] class extends Component
                     @foreach ($this->categories as $category)
                         <a
                             href="{{ route('tools.category', $category->slug) }}"
+                            title="{{ $category->name }}"
                             wire:navigate
                             class="group flex items-center gap-5 px-5 py-5 transition first:rounded-t-2xl last:rounded-b-2xl hover:bg-white"
                         >
@@ -566,6 +571,7 @@ new #[Layout('layouts.app')] class extends Component
                 @foreach ($this->popularTools as $tool)
                     <a
                         href="{{ route('tools.tool', $tool->slug) }}"
+                        title="{{ $tool->name }}"
                         wire:navigate
                         class="group flex items-center gap-4 px-5 py-5 transition hover:bg-slate-50 sm:px-6"
                     >
@@ -577,8 +583,8 @@ new #[Layout('layouts.app')] class extends Component
                                     alt="{{ $tool->name }}"
                                     loading="lazy"
                                     title="{{ $tool->name }}"
-                                    width="36"
-                                    height="36"
+                                    width="50"
+                                    height="50"
                                     class="h-9 w-auto object-contain"
                                 >
 
@@ -925,6 +931,7 @@ new #[Layout('layouts.app')] class extends Component
             <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <a
                     href="{{ route('tools') }}"
+                    title="All Tools"
                     wire:navigate
                     class="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700"
                 >

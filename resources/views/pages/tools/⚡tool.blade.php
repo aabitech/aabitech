@@ -261,6 +261,7 @@ new #[Layout('layouts.app')] class extends Component
 
                 <a
                     href="{{ route('tools') }}"
+                    title="Tools"
                     wire:navigate
                     class="font-medium text-slate-500 transition-colors hover:text-indigo-600"
                 >
@@ -284,6 +285,7 @@ new #[Layout('layouts.app')] class extends Component
 
                     <a
                         href="{{ route('tools.category', ['slug' => $this->tool->category->slug]) }}"
+                        title="{{ $this->tool->category->name }}"
                         wire:navigate
                         class="max-w-[220px] truncate font-medium text-slate-500 transition-colors hover:text-indigo-600"
                     >
@@ -331,6 +333,7 @@ new #[Layout('layouts.app')] class extends Component
                         width="100"
                         height="100"
                         alt="{{ $this->tool->name }}"
+                        title="{{ $this->tool->name }}"
                         class=" object-contain"
                     >
                 @else
@@ -430,6 +433,7 @@ new #[Layout('layouts.app')] class extends Component
 
                                     <a
                                         href="{{ route('tools') }}"
+                                        title="Browse All Tools"
                                         wire:navigate
                                         class="inline-flex h-10 items-center justify-center rounded-lg bg-slate-950 px-5 text-sm font-semibold text-white transition hover:bg-slate-800"
                                     >
@@ -441,6 +445,7 @@ new #[Layout('layouts.app')] class extends Component
                                         <a
                                             href="{{ route('tools.category', ['slug' => $this->tool->category->slug]) }}"
                                             wire:navigate
+                                            title="{{ $this->tool->category->name }}"
                                             class="inline-flex h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                                         >
                                             Browse category
@@ -868,6 +873,7 @@ new #[Layout('layouts.app')] class extends Component
                             <a
                                 href="{{ route('tools.category', ['slug' => $this->tool->category->slug]) }}"
                                 wire:navigate
+                                title="{{ $this->tool->category->name }}"
                                 class="inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 transition hover:text-indigo-800"
                             >
                                 View all
@@ -898,6 +904,7 @@ new #[Layout('layouts.app')] class extends Component
                             <a
                                 wire:key="related-tool-{{ $relatedTool->id }}"
                                 href="{{ route('tools.tool', ['slug' => $relatedTool->slug]) }}"
+                                title="{{ $relatedTool->name }}"
                                 wire:navigate
                                 class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"
                             >
@@ -912,6 +919,7 @@ new #[Layout('layouts.app')] class extends Component
                                                 width="36"
                                                 height="36"
                                                 alt="{{ $relatedTool->name }}"
+                                                title="{{ $relatedTool->name }}"
                                                 class="h-9 w-auto object-contain"
                                             >
                                         @else
@@ -980,6 +988,7 @@ new #[Layout('layouts.app')] class extends Component
                             <a
                                 wire:key="other-category-{{ $category->id }}"
                                 href="{{ route('tools.category', ['slug' => $category->slug]) }}"
+                                title="{{ $category->name }}"
                                 wire:navigate
                                 class="group rounded-xl border border-slate-200 bg-white px-5 py-4 transition hover:border-indigo-200 hover:bg-indigo-50/40"
                             >
@@ -1053,6 +1062,7 @@ new #[Layout('layouts.app')] class extends Component
 
                     <a
                         href="{{ route('tools') }}"
+                        title="Explore All Tools"
                         wire:navigate
                         class="inline-flex h-11 items-center justify-center rounded-xl bg-white px-6 text-sm font-semibold text-slate-950 transition hover:bg-slate-100"
                     >
