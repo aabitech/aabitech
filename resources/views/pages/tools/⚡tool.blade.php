@@ -27,6 +27,7 @@ new #[Layout('layouts.app')] class extends Component
         'laravel-env-validator-diff-checker' => 'tools.developer-tools.laravel-env-validator-diff-checker',
         'json-to-pydantic-converter' => 'tools.developer-tools.json-to-pydantic-converter',
         'rag-chunking-simulator' => 'tools.developer-tools.rag-chunking-simulator',
+        'terraform-opentofu-state-visualizer' => 'tools.developer-tools.terraform-state-visualizer',
 
         // Text Tools
         'character-counter' => 'tools.text-tools.character-counter',

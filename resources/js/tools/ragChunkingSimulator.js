@@ -99,6 +99,26 @@ The server returns a JSON object with a status code and a response body. Handle 
                 const match = window.location.hash.match(/(?:^#|&)rag-settings=([^&]+)/);
                 if (match) this.applySettings(JSON.parse(decodeURIComponent(escape(atob(match[1])))));
             } catch { /* Ignore invalid share settings and keep defaults. */ }
+
+            if (typeof this.$watch === 'function') {
+                const syncBounds = () => {
+                    const maxOverlap = Math.max(0, Math.floor(Number(this.chunkSize) || 1) - 1);
+                    if (Number(this.overlap) > maxOverlap) this.overlap = maxOverlap;
+                    if (Number(this.overlap) < 0) this.overlap = 0;
+                    const count = this.activeResult?.chunks?.length || 0;
+                    if (count > 0 && this.activeChunkIndex >= count) {
+                        this.activeChunkIndex = count - 1;
+                    } else if (count === 0 || this.activeChunkIndex < 0) {
+                        this.activeChunkIndex = 0;
+                    }
+                };
+                this.$watch('chunkSize', syncBounds);
+                this.$watch('overlap', syncBounds);
+                this.$watch('measureMode', syncBounds);
+                this.$watch('tokenizerMode', syncBounds);
+                this.$watch('charsPerToken', syncBounds);
+                this.$watch('source', syncBounds);
+            }
         },
 
         get strategyOptions() {
@@ -128,7 +148,10 @@ The server returns a JSON object with a status code and a response body. Handle 
         },
 
         get activeChunk() {
-            return this.activeResult?.chunks?.[this.activeChunkIndex] || null;
+            const chunks = this.activeResult?.chunks || [];
+            if (!chunks.length) return null;
+            const safeIndex = Math.min(Math.max(0, Number(this.activeChunkIndex) || 0), chunks.length - 1);
+            return chunks[safeIndex] || null;
         },
 
         get allChunks() {
@@ -522,26 +545,39 @@ The server returns a JSON object with a status code and a response body. Handle 
         },
 
         selectChunk(index) {
-            this.activeChunkIndex = index;
+            const count = this.activeResult?.chunks?.length || 0;
+            if (!count) {
+                this.activeChunkIndex = 0;
+                return;
+            }
+            this.activeChunkIndex = Math.min(Math.max(0, Number(index) || 0), count - 1);
         },
 
         sourceSegments() {
             const result = this.activeResult;
-            if (!result || !this.source.length) return [{ text: this.source, type: 'plain' }];
+            if (!result || !this.source.length) return [{ text: this.source, type: 'plain', active: false, start: 0, end: this.source.length, chunkIndex: null, chunkIds: [], parity: 0, isChunkStart: false, isChunkEnd: false }];
             const cuts = new Set([0, this.source.length]);
             result.chunks.forEach(c => { cuts.add(Math.max(0, c.start)); cuts.add(Math.min(this.source.length, c.end)); });
             const points = [...cuts].sort((a, b) => a - b);
+            const active = this.activeChunk;
             const segments = [];
             for (let i = 0; i < points.length - 1; i++) {
                 const start = points[i], end = points[i + 1];
                 if (end <= start) continue;
                 const cover = result.chunks.filter(c => c.start < end && c.end > start);
-                const isActive = this.activeChunk && this.activeChunk.start < end && this.activeChunk.end > start;
+                const isActive = active && active.start < end && active.end > start;
+                const targetChunk = (active && cover.find(c => c.index === active.index)) || cover[cover.length - 1] || null;
                 segments.push({
                     text: this.source.slice(start, end),
                     type: cover.length > 1 ? 'overlap' : cover.length ? 'chunk' : 'plain',
                     active: Boolean(isActive),
-                    start, end
+                    start,
+                    end,
+                    chunkIndex: targetChunk ? targetChunk.index : null,
+                    chunkIds: cover.map(c => c.id),
+                    parity: cover.length ? (cover[0].index % 2) : 0,
+                    isChunkStart: cover.some(c => c.start === start),
+                    isChunkEnd: cover.some(c => c.end === end)
                 });
             }
             return segments;
