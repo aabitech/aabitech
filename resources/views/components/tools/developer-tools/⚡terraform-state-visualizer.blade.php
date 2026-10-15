@@ -26,17 +26,28 @@ new class extends Component
         </div>
 
         <div class="flex items-center gap-3">
+            <!-- Active Source Badge -->
+            <span 
+                x-show="isSampleLoaded" 
+                x-cloak
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-300 font-medium"
+            >
+                <span>✨ Viewing Example:</span>
+                <strong x-text="activeSampleName"></strong>
+            </span>
+
             <!-- Offline Verifier Badge -->
-            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-md border"
+            <div class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-md border"
                  :class="isOnline ? 'bg-slate-800/60 border-slate-700 text-slate-400' : 'bg-amber-500/10 border-amber-500/30 text-amber-300'">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
                 </svg>
-                <span x-text="isOnline ? 'Network: Online (Safe to disconnect Wi-Fi)' : 'Offline Mode Verified ✓'"></span>
+                <span x-text="isOnline ? 'Safe to disconnect Wi-Fi' : 'Offline Mode Verified ✓'"></span>
             </div>
 
             <!-- Secret Masking Toggle -->
             <button 
+                type="button"
                 @click="maskSecrets = !maskSecrets"
                 class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border transition cursor-pointer"
                 :class="maskSecrets ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-300' : 'bg-rose-500/10 border-rose-500/30 text-rose-300'"
@@ -52,72 +63,132 @@ new class extends Component
 
     <!-- Main Control Toolbar -->
     <div class="bg-slate-900/50 border-b border-slate-800 p-4 flex flex-wrap items-center justify-between gap-4">
-        <!-- Left: Demo Presets & Upload -->
-        <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1">Try Demo:</span>
-            <button @click="loadSample('aws_eks')" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition flex items-center gap-1.5 cursor-pointer">
-                <span>☁️</span> AWS VPC + EKS + RDS
-            </button>
-            <button @click="loadSample('multicloud')" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition flex items-center gap-1.5 cursor-pointer">
-                <span>🌐</span> Multi-Cloud K8s + GCP
-            </button>
-            <button @click="loadSample('opentofu_encrypted')" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition flex items-center gap-1.5 cursor-pointer">
-                <span>🔐</span> OpenTofu v1.7+ State
-            </button>
-
-            <div class="h-4 w-px bg-slate-800 mx-1 hidden sm:block"></div>
-
-            <label class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition cursor-pointer flex items-center gap-1.5 shadow-sm">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <!-- Left: Primary Actions (Upload, Paste, Load Example) -->
+        <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Upload File Button -->
+            <label class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition cursor-pointer flex items-center gap-1.5 shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
                 </svg>
                 <span>Open .tfstate / JSON</span>
                 <input type="file" class="hidden" accept=".tfstate,.json,.txt" @change="handleFileUpload($event)">
             </label>
 
-            <button @click="showPasteModal = true" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
-                Paste JSON
+            <!-- Paste JSON Button -->
+            <button 
+                type="button"
+                @click="showPasteModal = true" 
+                class="px-3.5 py-2 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer flex items-center gap-1.5"
+            >
+                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                </svg>
+                <span>Paste JSON</span>
+            </button>
+
+            <!-- Dedicated Load Example Split Button + Preset Selector -->
+            <div class="relative inline-flex rounded-lg shadow-sm" x-data="{ openExamples: false }">
+                <button 
+                    type="button"
+                    @click="loadSample('aws_eks')" 
+                    class="px-3.5 py-2 text-xs font-semibold rounded-l-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition flex items-center gap-1.5 cursor-pointer"
+                    title="Load sample Terraform state file"
+                >
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                    <span>Load Example</span>
+                </button>
+                <button 
+                    type="button"
+                    @click="openExamples = !openExamples"
+                    @click.outside="openExamples = false"
+                    class="px-2 py-2 text-xs font-semibold rounded-r-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border-t border-b border-r border-amber-500/30 transition cursor-pointer"
+                    title="Choose a different example architecture"
+                >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </button>
+
+                <!-- Example Presets Dropdown -->
+                <div 
+                    x-show="openExamples" 
+                    x-transition 
+                    x-cloak
+                    class="absolute left-0 top-full mt-2 w-64 rounded-xl bg-slate-900 border border-slate-700 shadow-2xl py-1.5 z-50 text-xs"
+                >
+                    <div class="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 border-b border-slate-800">
+                        Select Example State
+                    </div>
+                    <button type="button" @click="loadSample('aws_eks'); openExamples = false" class="w-full px-3.5 py-2.5 text-left hover:bg-slate-800 flex items-center justify-between text-slate-200 cursor-pointer">
+                        <div>
+                            <div class="font-semibold text-amber-300">☁️ AWS VPC + EKS + RDS</div>
+                            <div class="text-[11px] text-slate-400">6 resources • 4 modules • Secrets demo</div>
+                        </div>
+                    </button>
+                    <button type="button" @click="loadSample('multicloud'); openExamples = false" class="w-full px-3.5 py-2.5 text-left hover:bg-slate-800 flex items-center justify-between text-slate-200 cursor-pointer">
+                        <div>
+                            <div class="font-semibold text-sky-300">🌐 Multi-Cloud AWS + GCP + CF</div>
+                            <div class="text-[11px] text-slate-400">4 resources • S3, BigQuery & Cloudflare</div>
+                        </div>
+                    </button>
+                    <button type="button" @click="loadSample('opentofu_encrypted'); openExamples = false" class="w-full px-3.5 py-2.5 text-left hover:bg-slate-800 flex items-center justify-between text-slate-200 cursor-pointer">
+                        <div>
+                            <div class="font-semibold text-emerald-300">🔐 OpenTofu v1.8 Azure AKS</div>
+                            <div class="text-[11px] text-slate-400">Includes native state encryption block</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Clear Workspace Button -->
+            <button 
+                type="button"
+                x-show="nodes.length > 0"
+                x-cloak
+                @click="resetWorkspace()" 
+                class="px-3 py-2 text-xs font-medium rounded-lg bg-slate-900 hover:bg-rose-500/10 text-slate-400 hover:text-rose-400 border border-slate-800 hover:border-rose-500/30 transition cursor-pointer"
+                title="Clear current state and return to dropzone"
+            >
+                Clear
             </button>
         </div>
 
-        <!-- Right: View Switcher & Exports (Only shown when state is loaded) -->
+        <!-- Right: View Switcher & Exports (Shown when state is loaded) -->
         <div x-show="nodes.length > 0" x-cloak class="flex flex-wrap items-center gap-2">
             <!-- View Mode Tabs -->
             <div class="inline-flex rounded-lg bg-slate-950 p-1 border border-slate-800">
-                <button @click="activeTab = 'graph'" :class="activeTab === 'graph' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'" class="px-3 py-1 text-xs font-medium rounded-md transition cursor-pointer">
+                <button type="button" @click="activeTab = 'graph'" :class="activeTab === 'graph' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'" class="px-3 py-1 text-xs font-medium rounded-md transition cursor-pointer">
                     Graph Canvas
                 </button>
-                <button @click="activeTab = 'inventory'" :class="activeTab === 'inventory' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'" class="px-3 py-1 text-xs font-medium rounded-md transition cursor-pointer">
-                    Resource Inventory
+                <button type="button" @click="activeTab = 'inventory'" :class="activeTab === 'inventory' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'" class="px-3 py-1 text-xs font-medium rounded-md transition cursor-pointer">
+                    Inventory (<span x-text="filteredNodes.length"></span>)
                 </button>
-                <button @click="activeTab = 'mermaid'" :class="activeTab === 'mermaid' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'" class="px-3 py-1 text-xs font-medium rounded-md transition cursor-pointer">
+                <button type="button" @click="activeTab = 'mermaid'" :class="activeTab === 'mermaid' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'" class="px-3 py-1 text-xs font-medium rounded-md transition cursor-pointer">
                     Mermaid / Draw.io
                 </button>
             </div>
 
             <!-- Export Dropdown -->
             <div class="relative" x-data="{ openExport: false }">
-                <button @click="openExport = !openExport" @click.outside="openExport = false" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 transition flex items-center gap-1.5 cursor-pointer">
+                <button type="button" @click="openExport = !openExport" @click.outside="openExport = false" class="px-3 py-2 text-xs font-medium rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 transition flex items-center gap-1.5 cursor-pointer">
                     <span>Export / Sanitize</span>
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                 </button>
-                <div x-show="openExport" x-transition class="absolute right-0 mt-2 w-56 rounded-xl bg-slate-900 border border-slate-700 shadow-2xl py-1.5 z-50 text-xs">
-                    <button @click="downloadScrubbedState(); openExport = false" class="w-full px-3.5 py-2 text-left hover:bg-slate-800 flex items-center justify-between text-slate-200">
+                <div x-show="openExport" x-transition x-cloak class="absolute right-0 mt-2 w-56 rounded-xl bg-slate-900 border border-slate-700 shadow-2xl py-1.5 z-50 text-xs">
+                    <button type="button" @click="downloadScrubbedState(); openExport = false" class="w-full px-3.5 py-2 text-left hover:bg-slate-800 flex items-center justify-between text-slate-200 cursor-pointer">
                         <span>🛡️ Download Scrubbed .tfstate</span>
                         <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded">Safe</span>
                     </button>
-                    <button @click="exportSVG(); openExport = false" class="w-full px-3.5 py-2 text-left hover:bg-slate-800 flex items-center justify-between text-slate-200">
+                    <button type="button" @click="exportSVG(); openExport = false" class="w-full px-3.5 py-2 text-left hover:bg-slate-800 flex items-center justify-between text-slate-200 cursor-pointer">
                         <span>🖼️ Export Diagram as SVG</span>
                     </button>
-                    <button @click="downloadDrawioXML(); openExport = false" class="w-full px-3.5 py-2 text-left hover:bg-slate-800 flex items-center justify-between text-slate-200">
+                    <button type="button" @click="downloadDrawioXML(); openExport = false" class="w-full px-3.5 py-2 text-left hover:bg-slate-800 flex items-center justify-between text-slate-200 cursor-pointer">
                         <span>📐 Export Draw.io (.drawio)</span>
                     </button>
-                    <button @click="copyMermaid(); openExport = false" class="w-full px-3.5 py-2 text-left hover:bg-slate-800 flex items-center justify-between text-slate-200">
+                    <button type="button" @click="copyMermaid(); openExport = false" class="w-full px-3.5 py-2 text-left hover:bg-slate-800 flex items-center justify-between text-slate-200 cursor-pointer">
                         <span>📋 Copy Mermaid.js for PR</span>
-                    </button>
-                    <div class="border-t border-slate-800 my-1"></div>
-                    <button @click="resetWorkspace(); openExport = false" class="w-full px-3.5 py-2 text-left hover:bg-rose-500/10 text-rose-400 flex items-center gap-2">
-                        <span>🗑️ Clear Workspace</span>
                     </button>
                 </div>
             </div>
@@ -125,7 +196,7 @@ new class extends Component
     </div>
 
     <!-- Error / Encrypted State Banner -->
-    <div x-show="errorMessage" x-cloak class="bg-rose-950/60 border-b border-rose-800/80 px-4 py-3 flex items-start justify-between gap-4">
+    <div x-show="errorMessage !== ''" x-cloak class="bg-rose-950/60 border-b border-rose-800/80 px-4 py-3 flex items-start justify-between gap-4">
         <div class="flex items-start gap-3">
             <svg class="w-5 h-5 text-rose-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
@@ -135,7 +206,7 @@ new class extends Component
                 <p class="text-rose-300/90 mt-0.5 leading-relaxed" x-text="errorMessage"></p>
             </div>
         </div>
-        <button @click="errorMessage = ''" class="text-rose-400 hover:text-rose-200 text-xs font-semibold">Dismiss</button>
+        <button type="button" @click="errorMessage = ''" class="text-rose-400 hover:text-rose-200 text-xs font-semibold cursor-pointer">Dismiss</button>
     </div>
 
     <!-- Stats & Filter Bar (When Loaded) -->
@@ -154,11 +225,9 @@ new class extends Component
             <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">
                 Modules: <strong class="text-amber-400" x-text="modulesList.length"></strong>
             </span>
-            <template x-if="secretCount > 0">
-                <span class="px-2.5 py-1 rounded-md bg-rose-500/10 border border-rose-500/30 text-rose-300">
-                    🔒 <strong x-text="secretCount"></strong> Sensitive Attributes Protected
-                </span>
-            </template>
+            <span x-show="secretCount > 0" x-cloak class="px-2.5 py-1 rounded-md bg-rose-500/10 border border-rose-500/30 text-rose-300">
+                🔒 <strong x-text="secretCount"></strong> Sensitive Attributes Protected
+            </span>
         </div>
 
         <!-- Filters -->
@@ -186,9 +255,10 @@ new class extends Component
     <!-- MAIN WORKSPACE AREA -->
     <div class="relative min-h-[580px] flex flex-col lg:flex-row">
         
-        <!-- 1. EMPTY STATE DROPZONE -->
+        <!-- 1. EMPTY STATE DROPZONE (Shown when user clears workspace) -->
         <div 
             x-show="nodes.length === 0" 
+            x-cloak
             @dragover.prevent="isDragging = true"
             @dragleave.prevent="isDragging = false"
             @drop.prevent="handleDrop($event)"
@@ -210,8 +280,15 @@ new class extends Component
                     Select .tfstate File
                     <input type="file" class="hidden" accept=".tfstate,.json,.txt" @change="handleFileUpload($event)">
                 </label>
-                <button @click="loadSample('aws_eks')" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition cursor-pointer">
-                    Load Sample AWS Architecture
+                <button 
+                    type="button"
+                    @click="loadSample('aws_eks')" 
+                    class="px-5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 font-semibold text-xs border border-amber-500/30 transition cursor-pointer flex items-center gap-1.5"
+                >
+                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                    <span>Load Example State</span>
                 </button>
             </div>
 
@@ -230,111 +307,90 @@ new class extends Component
             </div>
         </div>
 
-        <!-- 2. INTERACTIVE GRAPH CANVAS TAB -->
+        <!-- 2. INTERACTIVE HYBRID HTML + SVG GRAPH CANVAS TAB -->
         <div 
             x-show="nodes.length > 0 && activeTab === 'graph'" 
-            x-cloak 
-            class="flex-1 relative overflow-hidden bg-slate-950 select-none"
+            class="flex-1 relative overflow-hidden bg-slate-950 select-none h-[580px] cursor-grab active:cursor-grabbing"
             style="background-image: radial-gradient(#1e293b 1px, transparent 1px); background-size: 20px 20px;"
+            @mousedown="startPan($event)"
+            @mousemove="onPan($event)"
+            @mouseup="endPan()"
+            @mouseleave="endPan()"
+            @wheel.prevent="onWheel($event)"
         >
             <!-- Floating Canvas Zoom Controls -->
-            <div class="absolute bottom-4 left-4 z-20 flex items-center gap-1 bg-slate-900/90 border border-slate-700 rounded-xl p-1 shadow-xl">
-                <button @click="zoomBy(0.15)" class="p-2 hover:bg-slate-800 rounded-lg text-slate-300 cursor-pointer" title="Zoom In">
+            <div class="absolute bottom-4 left-4 z-30 flex items-center gap-1 bg-slate-900/90 border border-slate-700 rounded-xl p-1 shadow-xl" @mousedown.stop>
+                <button type="button" @click="zoomBy(0.12)" class="p-2 hover:bg-slate-800 rounded-lg text-slate-300 cursor-pointer" title="Zoom In">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                 </button>
                 <span class="text-xs font-mono px-2 text-slate-400" x-text="Math.round(scale * 100) + '%'"></span>
-                <button @click="zoomBy(-0.15)" class="p-2 hover:bg-slate-800 rounded-lg text-slate-300 cursor-pointer" title="Zoom Out">
+                <button type="button" @click="zoomBy(-0.12)" class="p-2 hover:bg-slate-800 rounded-lg text-slate-300 cursor-pointer" title="Zoom Out">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/></svg>
                 </button>
                 <div class="h-4 w-px bg-slate-700 mx-0.5"></div>
-                <button @click="resetViewport()" class="px-2.5 py-1 hover:bg-slate-800 rounded-lg text-xs text-slate-300 cursor-pointer">
+                <button type="button" @click="resetViewport()" class="px-2.5 py-1 hover:bg-slate-800 rounded-lg text-xs text-slate-300 cursor-pointer">
                     Fit View
                 </button>
             </div>
 
             <!-- Provider Legend -->
-            <div class="absolute top-4 left-4 z-20 hidden sm:flex flex-wrap items-center gap-2 bg-slate-900/85 backdrop-blur border border-slate-800 rounded-xl px-3 py-1.5 text-[11px]">
+            <div class="absolute top-4 left-4 z-30 hidden sm:flex flex-wrap items-center gap-3 bg-slate-900/90 backdrop-blur border border-slate-800 rounded-xl px-3.5 py-1.5 text-[11px]" @mousedown.stop>
                 <span class="flex items-center gap-1.5 text-slate-300"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> AWS</span>
                 <span class="flex items-center gap-1.5 text-slate-300"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Azure / K8s</span>
                 <span class="flex items-center gap-1.5 text-slate-300"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> GCP</span>
                 <span class="flex items-center gap-1.5 text-slate-300"><span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span> Data Source</span>
             </div>
 
-            <!-- Interactive SVG Viewport -->
-            <svg 
-                x-ref="graphSvg"
-                class="w-full h-[580px] cursor-grab active:cursor-grabbing"
-                @mousedown="startPan($event)"
-                @mousemove="onPan($event)"
-                @mouseup="endPan()"
-                @mouseleave="endPan()"
-                @wheel.prevent="onWheel($event)"
+            <!-- Transform Plane (Holds both SVG Edges & HTML Cards so no <template> is ever inside <svg>) -->
+            <div 
+                class="absolute inset-0 origin-top-left pointer-events-none"
+                :style="`transform: translate(${panX}px, ${panY}px) scale(${scale});`"
             >
-                <defs>
-                    <marker id="dep-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#6366f1" />
-                    </marker>
-                    <marker id="dep-arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-                    </marker>
-                </defs>
+                <!-- SVG Layer for Dependency Curves (Populated cleanly via JS) -->
+                <svg class="overflow-visible w-1 h-1 absolute top-0 left-0 pointer-events-none">
+                    <defs>
+                        <marker id="dep-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#6366f1" />
+                        </marker>
+                        <marker id="dep-arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+                        </marker>
+                    </defs>
+                    <g x-ref="edgesGroup"></g>
+                </svg>
 
-                <g :transform="`translate(${panX}, ${panY}) scale(${scale})`">
-                    <!-- Dependency Bezier Edges -->
-                    <template x-for="edge in renderedEdges" :key="edge.id">
-                        <g>
-                            <path 
-                                :d="edge.path" 
-                                fill="none" 
-                                :stroke="isEdgeHighlighted(edge) ? '#38bdf8' : '#475569'"
-                                :stroke-width="isEdgeHighlighted(edge) ? '2.5' : '1.5'"
-                                :stroke-dasharray="edge.isData ? '4,4' : 'none'"
-                                :marker-end="isEdgeHighlighted(edge) ? 'url(#dep-arrow-active)' : 'url(#dep-arrow)'"
-                                class="transition-colors duration-150"
-                            />
-                        </g>
-                    </template>
+                <!-- HTML Node Cards Layer -->
+                <template x-for="node in layoutNodes" :key="node.id">
+                    <div 
+                        @mousedown.stop
+                        @click.stop="selectNode(node)"
+                        :style="`transform: translate(${node.x}px, ${node.y}px); width: 250px; height: 78px; border-color: ${selectedNode && selectedNode.id === node.id ? '#818cf8' : node.borderColor};`"
+                        :class="selectedNode && selectedNode.id === node.id ? 'bg-indigo-950/95 ring-2 ring-indigo-400/60 shadow-indigo-500/20' : 'bg-slate-900/95 hover:bg-slate-900'"
+                        class="absolute top-0 left-0 rounded-xl border-2 shadow-xl transition-shadow cursor-pointer pointer-events-auto flex overflow-hidden"
+                    >
+                        <!-- Left Provider Accent Bar -->
+                        <div class="w-1.5 h-full shrink-0" :style="`background-color: ${node.accentColor}`"></div>
 
-                    <!-- Resource Nodes -->
-                    <template x-for="node in layoutNodes" :key="node.id">
-                        <g 
-                            :transform="`translate(${node.x}, ${node.y})`"
-                            @click.stop="selectNode(node)"
-                            class="cursor-pointer group"
-                        >
-                            <!-- Card Background -->
-                            <rect 
-                                width="250" 
-                                height="76" 
-                                rx="12" 
-                                :fill="selectedNode && selectedNode.id === node.id ? '#1e1b4b' : '#0f172a'"
-                                :stroke="selectedNode && selectedNode.id === node.id ? '#818cf8' : node.borderColor"
-                                :stroke-width="selectedNode && selectedNode.id === node.id ? '2.5' : '1.5'"
-                            />
+                        <div class="p-2.5 flex-1 min-w-0 flex flex-col justify-between">
+                            <!-- Top Row: Provider + Module + Instance Count -->
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-[10px] font-mono font-semibold text-slate-400 truncate" x-text="node.providerBadge + ' • ' + node.moduleLabel"></span>
+                                <span 
+                                    x-show="node.instanceCount > 1" 
+                                    class="px-1.5 py-0.2 rounded-full bg-indigo-900/80 border border-indigo-500/40 text-indigo-200 text-[10px] font-bold shrink-0"
+                                    x-text="'×' + node.instanceCount"
+                                ></span>
+                            </div>
 
-                            <!-- Left Provider Accent Bar -->
-                            <rect x="0" y="10" width="4" height="56" rx="2" :fill="node.accentColor" />
+                            <!-- Middle Row: Resource Type -->
+                            <div class="text-xs font-bold text-slate-100 truncate" x-text="node.type"></div>
 
-                            <!-- Provider & Module Badge -->
-                            <text x="14" y="22" fill="#94a3b8" font-size="10" font-family="monospace" font-weight="600" x-text="node.providerBadge + ' • ' + node.moduleLabel"></text>
-
-                            <!-- Instance Count Badge -->
-                            <template x-if="node.instanceCount > 1">
-                                <g transform="translate(205, 8)">
-                                    <rect width="36" height="18" rx="9" fill="#312e81" stroke="#6366f1" stroke-width="1"/>
-                                    <text x="18" y="12" text-anchor="middle" fill="#e0e7ff" font-size="10" font-weight="bold" x-text="'×' + node.instanceCount"></text>
-                                </g>
-                            </template>
-
-                            <!-- Resource Type -->
-                            <text x="14" y="42" fill="#e2e8f0" font-size="12" font-weight="700" x-text="truncate(node.type, 28)"></text>
-
-                            <!-- Resource Name -->
-                            <text x="14" y="60" fill="#38bdf8" font-size="11" font-family="monospace" x-text="truncate(node.name, 30)"></text>
-                        </g>
-                    </template>
-                </g>
-            </svg>
+                            <!-- Bottom Row: Resource Name -->
+                            <div class="text-[11px] font-mono text-sky-400 truncate" x-text="node.name"></div>
+                        </div>
+                    </div>
+                </template>
+            </div>
         </div>
 
         <!-- 3. RESOURCE INVENTORY TABLE TAB -->
@@ -363,7 +419,7 @@ new class extends Component
                             </td>
                             <td class="py-2.5 px-3 text-slate-300" x-text="node.instanceCount"></td>
                             <td class="py-2.5 px-3 text-right">
-                                <button @click="selectNode(node)" class="px-2.5 py-1 rounded bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 font-medium cursor-pointer">
+                                <button type="button" @click="selectNode(node)" class="px-2.5 py-1 rounded bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 font-medium cursor-pointer">
                                     Inspect Attributes
                                 </button>
                             </td>
@@ -380,7 +436,7 @@ new class extends Component
                     <h4 class="text-sm font-bold text-white">Mermaid.js Architecture Diagram</h4>
                     <p class="text-xs text-slate-400">Paste this block directly into a GitHub Pull Request, Notion doc, or GitLab Wiki.</p>
                 </div>
-                <button @click="copyMermaid()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold cursor-pointer">
+                <button type="button" @click="copyMermaid()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold cursor-pointer">
                     <span x-text="copiedMermaid ? '✓ Copied to Clipboard!' : 'Copy Mermaid Markdown'"></span>
                 </button>
             </div>
@@ -389,29 +445,32 @@ new class extends Component
 
         <!-- RIGHT SIDEBAR: RESOURCE ATTRIBUTE INSPECTOR -->
         <div 
-            x-show="selectedNode" 
+            x-show="selectedNode !== null" 
             x-cloak
             class="w-full lg:w-96 bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col max-h-[580px]"
         >
             <div class="p-4 border-b border-slate-800 flex items-start justify-between gap-2">
                 <div>
-                    <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300" x-text="selectedNode?.mode === 'data' ? 'Data Source' : 'Managed Resource'"></span>
-                    <h4 class="text-sm font-bold text-white mt-1 break-all font-mono" x-text="selectedNode?.id"></h4>
-                    <p class="text-xs text-slate-400 mt-0.5" x-text="'Provider: ' + selectedNode?.providerBadge + ' • Module: ' + selectedNode?.moduleLabel"></p>
+                    <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300" x-text="selectedNode && selectedNode.mode === 'data' ? 'Data Source' : 'Managed Resource'"></span>
+                    <h4 class="text-sm font-bold text-white mt-1 break-all font-mono" x-text="selectedNode ? selectedNode.id : ''"></h4>
+                    <p class="text-xs text-slate-400 mt-0.5" x-text="selectedNode ? ('Provider: ' + selectedNode.providerBadge + ' • Module: ' + selectedNode.moduleLabel) : ''"></p>
                 </div>
-                <button @click="selectedNode = null" class="p-1 text-slate-400 hover:text-white rounded-lg">
+                <button type="button" @click="selectNode(null)" class="p-1 text-slate-400 hover:text-white rounded-lg cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
 
             <!-- Dependencies List -->
             <div class="px-4 py-2.5 bg-slate-950/50 border-b border-slate-800 text-xs">
-                <div class="font-semibold text-slate-400 mb-1">Depends On (<span x-text="selectedNode?.dependencies?.length || 0"></span>):</div>
-                <template x-if="!selectedNode?.dependencies || selectedNode.dependencies.length === 0">
-                    <span class="text-slate-500 italic">Root resource (no upstream dependencies)</span>
-                </template>
-                <div class="flex flex-wrap gap-1.5 mt-1">
-                    <template x-for="dep in selectedNode?.dependencies || []" :key="dep">
+                <div class="font-semibold text-slate-400 mb-1">Depends On (<span x-text="selectedNode && selectedNode.dependencies ? selectedNode.dependencies.length : 0"></span>):</div>
+                <span 
+                    x-show="!selectedNode || !selectedNode.dependencies || selectedNode.dependencies.length === 0" 
+                    class="text-slate-500 italic"
+                >
+                    Root resource (no upstream dependencies)
+                </span>
+                <div class="flex flex-wrap gap-1.5 mt-1" x-show="selectedNode && selectedNode.dependencies && selectedNode.dependencies.length > 0">
+                    <template x-for="dep in (selectedNode && selectedNode.dependencies ? selectedNode.dependencies : [])" :key="dep">
                         <span class="px-2 py-0.5 rounded bg-slate-800 text-sky-300 font-mono text-[11px]" x-text="dep"></span>
                     </template>
                 </div>
@@ -423,17 +482,15 @@ new class extends Component
                     <span>State Attributes</span>
                     <span class="text-[11px] font-normal" x-text="maskSecrets ? '🔒 Auto-Redacted' : '⚠️ Raw Values'"></span>
                 </div>
-                <template x-for="(val, key) in formattedAttributes(selectedNode)" :key="key">
+                <template x-for="attr in formattedAttributesList" :key="attr.key">
                     <div class="bg-slate-950/80 border border-slate-800/80 rounded-lg p-2.5">
                         <div class="font-mono text-[11px] text-slate-400 mb-1 flex items-center justify-between">
-                            <span x-text="key"></span>
-                            <template x-if="isSecretKey(key)">
-                                <span class="text-[10px] px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-300">Sensitive</span>
-                            </template>
+                            <span x-text="attr.key"></span>
+                            <span x-show="attr.isSecret" class="text-[10px] px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-300">Sensitive</span>
                         </div>
                         <div class="font-mono text-xs break-all" 
-                             :class="isSecretKey(key) && maskSecrets ? 'text-rose-400 select-none' : 'text-emerald-300'"
-                             x-text="formatAttrValue(key, val)">
+                             :class="attr.isSecret && maskSecrets ? 'text-rose-400 select-none' : 'text-emerald-300'"
+                             x-text="formatAttrValue(attr.key, attr.val)">
                         </div>
                     </div>
                 </template>
@@ -446,7 +503,7 @@ new class extends Component
         <div @click.outside="showPasteModal = false" class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-5 shadow-2xl">
             <div class="flex items-center justify-between mb-3">
                 <h3 class="text-sm font-bold text-white">Paste .tfstate or Plan JSON</h3>
-                <button @click="showPasteModal = false" class="text-slate-400 hover:text-white">✕</button>
+                <button type="button" @click="showPasteModal = false" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
             </div>
             <textarea 
                 x-model="rawPasteInput" 
@@ -454,9 +511,18 @@ new class extends Component
                 placeholder='Paste the contents of terraform.tfstate, tofu.tfstate, or "terraform show -json" here...'
                 class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-slate-200 focus:outline-none focus:border-indigo-500 mb-4"
             ></textarea>
-            <div class="flex justify-end gap-2">
-                <button @click="showPasteModal = false" class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">Cancel</button>
-                <button @click="parseRawJson(rawPasteInput); showPasteModal = false" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Visualize State</button>
+            <div class="flex justify-between items-center">
+                <button 
+                    type="button" 
+                    @click="loadSample('aws_eks'); showPasteModal = false" 
+                    class="text-xs text-amber-400 hover:text-amber-300 font-medium cursor-pointer"
+                >
+                    Or load AWS EKS Example
+                </button>
+                <div class="flex gap-2">
+                    <button type="button" @click="showPasteModal = false" class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium cursor-pointer">Cancel</button>
+                    <button type="button" @click="isSampleLoaded = false; parseRawJson(rawPasteInput); showPasteModal = false" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold cursor-pointer">Visualize State</button>
+                </div>
             </div>
         </div>
     </div>
@@ -472,6 +538,10 @@ new class extends Component
                 showPasteModal: false,
                 rawPasteInput: '',
                 rawStateObject: null,
+
+                // Sample tracking state
+                isSampleLoaded: true,
+                activeSampleName: 'AWS VPC + EKS + RDS',
 
                 // Error / Notification state
                 errorTitle: '',
@@ -495,9 +565,9 @@ new class extends Component
                 },
 
                 // Canvas Pan & Zoom State
-                panX: 40,
-                panY: 40,
-                scale: 0.95,
+                panX: 25,
+                panY: 25,
+                scale: 0.88,
                 isPanning: false,
                 startX: 0,
                 startY: 0,
@@ -505,7 +575,6 @@ new class extends Component
                 initVisualizer() {
                     window.addEventListener('online', () => this.isOnline = true);
                     window.addEventListener('offline', () => this.isOnline = false);
-                    // Load AWS EKS demo by default so first-time visitors immediately engage with the canvas
                     this.loadSample('aws_eks');
                 },
 
@@ -528,16 +597,30 @@ new class extends Component
                     });
                 },
 
+                get formattedAttributesList() {
+                    if (!this.selectedNode || !this.selectedNode.attributes) return [];
+                    return Object.entries(this.selectedNode.attributes).map(([key, val]) => ({
+                        key,
+                        val,
+                        isSecret: this.isSecretKey(key)
+                    }));
+                },
+
                 handleFileUpload(event) {
                     const file = event.target.files[0];
                     if (!file) return;
+                    this.isSampleLoaded = false;
                     this.readFile(file);
+                    event.target.value = '';
                 },
 
                 handleDrop(event) {
                     this.isDragging = false;
                     const file = event.dataTransfer.files[0];
-                    if (file) this.readFile(file);
+                    if (file) {
+                        this.isSampleLoaded = false;
+                        this.readFile(file);
+                    }
                 },
 
                 readFile(file) {
@@ -561,10 +644,9 @@ new class extends Component
                         return;
                     }
 
-                    // Check for OpenTofu v1.7+ Encrypted State Payload
                     if (parsed.encryption || (parsed.meta && parsed.meta.encryption)) {
                         this.errorTitle = '🔐 OpenTofu Client-Side Encrypted State Detected';
-                        this.errorMessage = 'This state file uses OpenTofu native encryption (AES-GCM). For security, decrypt it locally via CLI using "tofu show -json > decrypted.json" and drop that file here.';
+                        this.errorMessage = 'This state file includes an OpenTofu encryption configuration (AES-GCM). For real encrypted payloads, decrypt locally via CLI using "tofu show -json > decrypted.json" and open that file here.';
                         if (!parsed.resources) return;
                     }
 
@@ -577,12 +659,10 @@ new class extends Component
                     const extractedEdges = [];
                     let secretsFound = 0;
 
-                    // Detect Engine & Format
                     const tfVersion = state.terraform_version || (state.format_version ? `Show JSON v${state.format_version}` : 'v4');
                     const isTofu = JSON.stringify(state).toLowerCase().includes('opentofu');
                     this.stateMeta.engine = (isTofu ? 'OpenTofu ' : 'Terraform ') + tfVersion;
 
-                    // Format 1: Standard .tfstate v4 (state.resources array)
                     if (Array.isArray(state.resources)) {
                         state.resources.forEach(res => {
                             const mod = res.module ? res.module : 'root';
@@ -600,7 +680,6 @@ new class extends Component
                                 }
                             });
 
-                            // Count sensitive keys
                             Object.keys(primaryAttrs).forEach(k => {
                                 if (this.isSecretKey(k)) secretsFound++;
                             });
@@ -621,9 +700,7 @@ new class extends Component
                                 dependencies: Array.from(deps),
                             });
                         });
-                    }
-                    // Format 2: "terraform/tofu show -json" (state.values.root_module)
-                    else if (state.values && state.values.root_module) {
+                    } else if (state.values && state.values.root_module) {
                         const traverseModule = (modObj, modName = 'root') => {
                             if (Array.isArray(modObj.resources)) {
                                 modObj.resources.forEach(res => {
@@ -660,12 +737,10 @@ new class extends Component
                         return;
                     }
 
-                    // Normalize dependencies & build edges
                     const nodeMap = new Map(extractedNodes.map(n => [n.id, n]));
                     extractedNodes.forEach(node => {
                         const resolvedDeps = [];
                         node.dependencies.forEach(depAddr => {
-                            // Direct match or suffix match
                             let target = nodeMap.get(depAddr);
                             if (!target) {
                                 target = extractedNodes.find(candidate => depAddr.endsWith(`${candidate.type}.${candidate.name}`));
@@ -688,19 +763,23 @@ new class extends Component
                     this.secretCount = secretsFound;
                     this.relayoutGraph();
                     this.resetViewport();
+
+                    if (this.layoutNodes.length > 0) {
+                        const highlightTarget = this.layoutNodes.find(n => n.type.includes('eks') || n.type.includes('db_instance') || n.type.includes('kubernetes')) || this.layoutNodes[0];
+                        this.selectNode(highlightTarget);
+                    }
                 },
 
                 relayoutGraph() {
                     const active = this.filteredNodes;
                     const activeMap = new Map(active.map(n => [n.id, n]));
 
-                    // Compute topological depth (rank) for clean left-to-right columns
                     const depths = new Map();
                     const visiting = new Set();
 
                     const getDepth = (nodeId) => {
                         if (depths.has(nodeId)) return depths.get(nodeId);
-                        if (visiting.has(nodeId)) return 0; // cycle guard
+                        if (visiting.has(nodeId)) return 0;
                         visiting.add(nodeId);
 
                         const node = activeMap.get(nodeId);
@@ -720,7 +799,6 @@ new class extends Component
 
                     active.forEach(n => getDepth(n.id));
 
-                    // Group by depth column
                     const columns = {};
                     active.forEach(n => {
                         const col = depths.get(n.id) || 0;
@@ -728,7 +806,7 @@ new class extends Component
                         columns[col].push(n);
                     });
 
-                    const colGap = 330;
+                    const colGap = 320;
                     const rowGap = 104;
                     const positioned = [];
                     const coordMap = new Map();
@@ -737,7 +815,7 @@ new class extends Component
                         const colNodes = columns[colIdx];
                         colNodes.forEach((node, rowIdx) => {
                             const x = Number(colIdx) * colGap + 40;
-                            const y = rowIdx * rowGap + 40;
+                            const y = rowIdx * rowGap + 55;
                             const item = { ...node, x, y };
                             positioned.push(item);
                             coordMap.set(node.id, item);
@@ -746,16 +824,15 @@ new class extends Component
 
                     this.layoutNodes = positioned;
 
-                    // Compute cubic Bezier SVG paths for edges
                     const newEdges = [];
                     this.edges.forEach(e => {
-                        const source = coordMap.get(e.to);   // upstream dependency on left
-                        const target = coordMap.get(e.from); // dependent resource on right
+                        const source = coordMap.get(e.to);
+                        const target = coordMap.get(e.from);
                         if (source && target) {
                             const x1 = source.x + 250;
-                            const y1 = source.y + 38;
+                            const y1 = source.y + 39;
                             const x2 = target.x;
-                            const y2 = target.y + 38;
+                            const y2 = target.y + 39;
                             const dx = Math.max(Math.abs(x2 - x1) * 0.5, 60);
                             const path = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
                             newEdges.push({ ...e, path });
@@ -763,6 +840,26 @@ new class extends Component
                     });
 
                     this.renderedEdges = newEdges;
+                    this.updateSvgEdges();
+                },
+
+                // Imperative SVG path renderer (Avoids <template x-for> inside <svg> namespace corruption)
+                updateSvgEdges() {
+                    this.$nextTick(() => {
+                        const group = this.$refs.edgesGroup;
+                        if (!group) return;
+
+                        let svgHtml = '';
+                        this.renderedEdges.forEach(edge => {
+                            const active = this.isEdgeHighlighted(edge);
+                            const stroke = active ? '#38bdf8' : '#475569';
+                            const width = active ? '2.5' : '1.75';
+                            const dash = edge.isData ? 'stroke-dasharray="4,4"' : '';
+                            const marker = active ? 'url(#dep-arrow-active)' : 'url(#dep-arrow)';
+                            svgHtml += `<path d="${edge.path}" fill="none" stroke="${stroke}" stroke-width="${width}" ${dash} marker-end="${marker}" />`;
+                        });
+                        group.innerHTML = svgHtml;
+                    });
                 },
 
                 getProviderStyle(resourceType, mode) {
@@ -789,6 +886,7 @@ new class extends Component
 
                 selectNode(node) {
                     this.selectedNode = node;
+                    this.updateSvgEdges();
                 },
 
                 isEdgeHighlighted(edge) {
@@ -799,11 +897,6 @@ new class extends Component
                 isSecretKey(key) {
                     const lower = String(key).toLowerCase();
                     return ['password', 'secret', 'token', 'private_key', 'access_key', 'client_secret', 'master_password', 'sensitive'].some(s => lower.includes(s));
-                },
-
-                formattedAttributes(node) {
-                    if (!node || !node.attributes) return {};
-                    return node.attributes;
                 },
 
                 formatAttrValue(key, val) {
@@ -817,7 +910,6 @@ new class extends Component
                     return String(val);
                 },
 
-                // Canvas Pan & Zoom Handlers
                 startPan(e) {
                     this.isPanning = true;
                     this.startX = e.clientX - this.panX;
@@ -839,17 +931,11 @@ new class extends Component
                     this.scale = Math.min(2.2, Math.max(0.3, Number((this.scale + delta).toFixed(2))));
                 },
                 resetViewport() {
-                    this.panX = 30;
-                    this.panY = 30;
-                    this.scale = 0.92;
+                    this.panX = 25;
+                    this.panY = 25;
+                    this.scale = 0.88;
                 },
 
-                truncate(str, max) {
-                    if (!str) return '';
-                    return str.length > max ? str.slice(0, max - 1) + '…' : str;
-                },
-
-                // Export 1: Scrubbed .tfstate Download
                 downloadScrubbedState() {
                     if (!this.rawStateObject) return;
                     const clone = JSON.parse(JSON.stringify(this.rawStateObject));
@@ -858,7 +944,7 @@ new class extends Component
                         if (!obj || typeof obj !== 'object') return;
                         Object.keys(obj).forEach(k => {
                             if (this.isSecretKey(k) && typeof obj[k] !== 'object') {
-                                obj[k] = 'REDACTED_BY_STATE_VISUALIZER';
+                                obj[k] = 'REDACTED_BY_AABITECH_VISUALIZER';
                             } else if (typeof obj[k] === 'object') {
                                 scrubObject(obj[k]);
                             }
@@ -875,7 +961,6 @@ new class extends Component
                     URL.revokeObjectURL(url);
                 },
 
-                // Export 2: Mermaid.js Generator
                 generateMermaidCode() {
                     let lines = ['flowchart LR'];
                     const safeId = (id) => id.replace(/[^a-zA-Z0-9_]/g, '_');
@@ -895,7 +980,6 @@ new class extends Component
                     setTimeout(() => this.copiedMermaid = false, 2000);
                 },
 
-                // Export 3: Draw.io XML Generator
                 downloadDrawioXML() {
                     let cells = '';
                     let idCounter = 2;
@@ -924,13 +1008,40 @@ new class extends Component
                     URL.revokeObjectURL(url);
                 },
 
-                // Export 4: SVG File Download
+                // Builds a standalone vector SVG diagram for export
                 exportSVG() {
-                    const svgEl = this.$refs.graphSvg;
-                    if (!svgEl) return;
-                    const serializer = new XMLSerializer();
-                    const source = serializer.serializeToString(svgEl);
-                    const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+                    let maxX = 900;
+                    let maxY = 500;
+                    this.layoutNodes.forEach(n => {
+                        maxX = Math.max(maxX, n.x + 300);
+                        maxY = Math.max(maxY, n.y + 130);
+                    });
+
+                    let edgesXml = '';
+                    this.renderedEdges.forEach(e => {
+                        edgesXml += `<path d="${e.path}" fill="none" stroke="#6366f1" stroke-width="2" />`;
+                    });
+
+                    let nodesXml = '';
+                    this.layoutNodes.forEach(n => {
+                        nodesXml += `
+                            <g transform="translate(${n.x}, ${n.y})">
+                                <rect width="250" height="78" rx="12" fill="#0f172a" stroke="${n.borderColor}" stroke-width="2"/>
+                                <rect x="0" y="10" width="5" height="58" rx="2" fill="${n.accentColor}"/>
+                                <text x="16" y="24" fill="#94a3b8" font-size="10" font-family="monospace">${n.providerBadge} • ${n.moduleLabel}</text>
+                                <text x="16" y="45" fill="#f8fafc" font-size="12" font-family="sans-serif" font-weight="bold">${n.type}</text>
+                                <text x="16" y="64" fill="#38bdf8" font-size="11" font-family="monospace">${n.name}</text>
+                            </g>
+                        `;
+                    });
+
+                    const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" width="${maxX}" height="${maxY}" viewBox="0 0 ${maxX} ${maxY}">
+                        <rect width="100%" height="100%" fill="#020617"/>
+                        ${edgesXml}
+                        ${nodesXml}
+                    </svg>`;
+
+                    const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
@@ -947,21 +1058,30 @@ new class extends Component
                     this.selectedNode = null;
                     this.rawStateObject = null;
                     this.errorMessage = '';
+                    this.isSampleLoaded = false;
+                    this.updateSvgEdges();
                 },
 
-                // 1-CLICK DEMO SAMPLES
                 loadSample(sampleKey) {
+                    const sampleLabels = {
+                        aws_eks: 'AWS VPC + EKS + RDS',
+                        multicloud: 'Multi-Cloud AWS + GCP + Cloudflare',
+                        opentofu_encrypted: 'OpenTofu v1.8 Encrypted State'
+                    };
+
                     const samples = {
                         aws_eks: {
                             version: 4,
                             terraform_version: "1.9.5",
+                            serial: 42,
+                            lineage: "8b49ef10-79a2-49d1-98a4-6f5b9e112345",
                             resources: [
                                 {
                                     module: "module.vpc",
                                     mode: "managed",
                                     type: "aws_vpc",
                                     name: "main",
-                                    instances: [{ attributes: { id: "vpc-0a1b2c3d4e", cidr_block: "10.0.0.0/16", enable_dns_hostnames: true } }]
+                                    instances: [{ attributes: { id: "vpc-0a1b2c3d4e", cidr_block: "10.0.0.0/16", enable_dns_hostnames: true, region: "us-east-1" } }]
                                 },
                                 {
                                     module: "module.vpc",
@@ -969,9 +1089,9 @@ new class extends Component
                                     type: "aws_subnet",
                                     name: "private_subnets",
                                     instances: [
-                                        { attributes: { id: "subnet-111", cidr_block: "10.0.1.0/24" }, dependencies: ["module.vpc.aws_vpc.main"] },
-                                        { attributes: { id: "subnet-222", cidr_block: "10.0.2.0/24" }, dependencies: ["module.vpc.aws_vpc.main"] },
-                                        { attributes: { id: "subnet-333", cidr_block: "10.0.3.0/24" }, dependencies: ["module.vpc.aws_vpc.main"] }
+                                        { attributes: { id: "subnet-101", cidr_block: "10.0.1.0/24", availability_zone: "us-east-1a" }, dependencies: ["module.vpc.aws_vpc.main"] },
+                                        { attributes: { id: "subnet-102", cidr_block: "10.0.2.0/24", availability_zone: "us-east-1b" }, dependencies: ["module.vpc.aws_vpc.main"] },
+                                        { attributes: { id: "subnet-103", cidr_block: "10.0.3.0/24", availability_zone: "us-east-1c" }, dependencies: ["module.vpc.aws_vpc.main"] }
                                     ]
                                 },
                                 {
@@ -979,7 +1099,7 @@ new class extends Component
                                     mode: "managed",
                                     type: "aws_security_group",
                                     name: "cluster_sg",
-                                    instances: [{ attributes: { id: "sg-0998877", name: "eks-cluster-sg" }, dependencies: ["module.vpc.aws_vpc.main"] }]
+                                    instances: [{ attributes: { id: "sg-099887766", name: "eks-cluster-sg", vpc_id: "vpc-0a1b2c3d4e" }, dependencies: ["module.vpc.aws_vpc.main"] }]
                                 },
                                 {
                                     module: "module.eks",
@@ -987,7 +1107,7 @@ new class extends Component
                                     type: "aws_eks_cluster",
                                     name: "production",
                                     instances: [{
-                                        attributes: { id: "prod-eks-cluster", version: "1.30", endpoint: "https://EKS.gr7.us-east-1.eks.amazonaws.com", cluster_token: "eyJhbGciOiJSUzI1NiIsImtpZCI6..." },
+                                        attributes: { id: "prod-eks-cluster", version: "1.31", endpoint: "https://EKS.gr7.us-east-1.eks.amazonaws.com", cluster_token: "eyJhbGciOiJSUzI1NiIsImtpZCI6..." },
                                         dependencies: ["module.vpc.aws_subnet.private_subnets", "module.security.aws_security_group.cluster_sg"]
                                     }]
                                 },
@@ -997,7 +1117,7 @@ new class extends Component
                                     type: "aws_db_instance",
                                     name: "postgres_primary",
                                     instances: [{
-                                        attributes: { id: "rds-prod-pg", engine: "postgres", instance_class: "db.r6g.large", master_password: "SuperSecretProdPassword2026!" },
+                                        attributes: { id: "rds-prod-pg", engine: "postgres", engine_version: "16.3", instance_class: "db.r6g.large", master_password: "SuperSecretProdPassword2026!" },
                                         dependencies: ["module.vpc.aws_subnet.private_subnets", "module.security.aws_security_group.cluster_sg"]
                                     }]
                                 },
@@ -1007,7 +1127,7 @@ new class extends Component
                                     type: "kubernetes_ingress_v1",
                                     name: "app_gateway",
                                     instances: [{
-                                        attributes: { id: "default/app-ingress", ingress_class_name: "alb" },
+                                        attributes: { id: "default/app-ingress", ingress_class_name: "alb", load_balancer_ip: "54.210.11.98" },
                                         dependencies: ["module.eks.aws_eks_cluster.production", "module.database.aws_db_instance.postgres_primary"]
                                     }]
                                 }
@@ -1015,7 +1135,7 @@ new class extends Component
                         },
                         multicloud: {
                             version: 4,
-                            terraform_version: "1.8.2",
+                            terraform_version: "1.9.2",
                             resources: [
                                 {
                                     mode: "data",
@@ -1027,7 +1147,7 @@ new class extends Component
                                     module: "module.storage",
                                     mode: "managed",
                                     type: "aws_s3_bucket",
-                                    name: "assets_Global",
+                                    name: "assets_global",
                                     instances: [{ attributes: { bucket: "prod-global-assets-bucket", region: "us-east-1" }, dependencies: ["data.aws_caller_identity.current"] }]
                                 },
                                 {
@@ -1035,14 +1155,14 @@ new class extends Component
                                     mode: "managed",
                                     type: "google_bigquery_dataset",
                                     name: "events_warehouse",
-                                    instances: [{ attributes: { dataset_id: "analytics_prod", location: "US", access_token: "ya29.a0AfH6SMBx..." }, dependencies: ["module.storage.aws_s3_bucket.assets_Global"] }]
+                                    instances: [{ attributes: { dataset_id: "analytics_prod", location: "US", access_token: "ya29.a0AfH6SMBx..." }, dependencies: ["module.storage.aws_s3_bucket.assets_global"] }]
                                 },
                                 {
                                     module: "module.cdn",
                                     mode: "managed",
                                     type: "cloudflare_record",
                                     name: "edge_dns",
-                                    instances: [{ attributes: { name: "cdn.example.com", type: "CNAME", api_token: "cf_secret_token_99812" }, dependencies: ["module.storage.aws_s3_bucket.assets_Global"] }]
+                                    instances: [{ attributes: { name: "cdn.aabitech.com", type: "CNAME", api_token: "cf_secret_token_99812" }, dependencies: ["module.storage.aws_s3_bucket.assets_global"] }]
                                 }
                             ]
                         },
@@ -1075,6 +1195,11 @@ new class extends Component
                         }
                     };
 
+                    this.isSampleLoaded = true;
+                    this.activeSampleName = sampleLabels[sampleKey] || 'Example State';
+                    this.searchQuery = '';
+                    this.selectedModule = 'all';
+                    this.activeTab = 'graph';
                     this.parseRawJson(JSON.stringify(samples[sampleKey]));
                 }
             };

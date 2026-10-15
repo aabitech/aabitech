@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="100%" height="100%" fill="none">
+  <defs>
+    <!-- Background Card Gradient -->
+    <linearGradient id="tfBg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141829"/>
+      <stop offset="100%" stop-color="#0B0D17"/>
+    </linearGradient>
+
+    <!-- Card Border Stroke Gradient (Terraform Purple to Cloud Sky & Emerald) -->
+    <linearGradient id="tfBorder" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7B42BC" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.6"/>
+    </linearGradient>
+
+    <!-- Terraform Isometric Prisms Gradients -->
+    <linearGradient id="tfLeftTop" x1="28" y1="30" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#844FBA"/>
+      <stop offset="100%" stop-color="#5C2D91"/>
+    </linearGradient>
+    <linearGradient id="tfMid" x1="39" y1="36" x2="55" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#6B21A8"/>
+    </linearGradient>
+    <linearGradient id="tfRight" x1="50" y1="44" x2="66" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#7B42BC"/>
+    </linearGradient>
+
+    <!-- Cloud / State Infrastructure Nodes Gradient -->
+    <linearGradient id="nodeGrad" x1="72" y1="28" x2="104" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+
+    <!-- Dependency Graph Link Gradient -->
+    <linearGradient id="depLink" x1="58" y1="46" x2="78" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+
+    <!-- Statefile Resource Pill Gradient -->
+    <linearGradient id="tfPillGrad" x1="24" y1="76" x2="104" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7B42BC"/>
+      <stop offset="50%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+
+    <!-- Glow Filters -->
+    <filter id="tfGlow" x="-20%" y="-20%" width="140%" height="140%" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <filter id="tfSoftGlow" x="-30%" y="-30%" width="160%" height="160%" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Ambient Glow Behind Container -->
+  <rect x="24" y="20" width="80" height="88" rx="24" fill="#7B42BC" opacity="0.18" filter="url(#tfGlow)"/>
+
+  <!-- Base Glassmorphic Card -->
+  <rect x="16" y="16" width="96" height="96" rx="22" fill="url(#tfBg)" stroke="url(#tfBorder)" stroke-width="1.5"/>
+
+  <!-- ================= Left: Terraform Isometric Geometry (tfstate Source) ================= -->
+  <g filter="url(#tfSoftGlow)">
+    <!-- Top-Left Parallelogram -->
+    <polygon points="28,34 38,28 38,42 28,48" fill="url(#tfLeftTop)" stroke="#A855F7" stroke-width="1" stroke-linejoin="round"/>
+    
+    <!-- Middle Slanted Prism -->
+    <polygon points="41,35 51,29 51,43 41,49" fill="url(#tfMid)" stroke="#C084FC" stroke-width="1" stroke-linejoin="round"/>
+    
+    <!-- Lower Right Prism -->
+    <polygon points="41,52 51,46 51,60 41,66" fill="url(#tfRight)" stroke="#E9D5FF" stroke-width="1" stroke-linejoin="round"/>
+    
+    <!-- Statefile Tag Indicator (".tfstate") -->
+    <rect x="26" y="68" width="31" height="6" rx="2.5" fill="#0B0D17" stroke="#6B21A8" stroke-width="0.8"/>
+    <circle cx="29.5" cy="71" r="1.1" fill="#38BDF8"/>
+    <line x1="33" y1="71" x2="43" y2="71" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round"/>
+    <line x1="45" y1="71" x2="53" y2="71" stroke="#A855F7" stroke-width="1" stroke-linecap="round"/>
+  </g>
+
+  <!-- ================= Center: Directed Dependency Graph Edges ================= -->
+  <g filter="url(#tfSoftGlow)">
+    <!-- Upward Branch to Node 1 -->
+    <path d="M 52 40 C 60 40, 64 33, 74 33" stroke="url(#depLink)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    <!-- Downward Branch to Node 2 & 3 -->
+    <path d="M 52 54 C 62 54, 64 61, 74 61" stroke="url(#depLink)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    <line x1="52" y1="47" x2="74" y2="47" stroke="url(#depLink)" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- Dynamic Flow Pulse Particles -->
+    <circle cx="63" cy="36" r="1.3" fill="#38BDF8"/>
+    <circle cx="63" cy="47" r="1.3" fill="#A855F7"/>
+    <circle cx="63" cy="58" r="1.3" fill="#34D399"/>
+  </g>
+
+  <!-- ================= Right: Visualized Infrastructure Topology (DAG) ================= -->
+  <g filter="url(#tfSoftGlow)">
+    <!-- Root Resource Node: VPC / Network (Top) -->
+    <rect x="76" y="27" width="28" height="13" rx="4" fill="#0B0D17" stroke="#38BDF8" stroke-width="1.2"/>
+    <circle cx="82" cy="33.5" r="2.2" fill="#38BDF8"/>
+    <line x1="87" y1="33.5" x2="98" y2="33.5" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/>
+
+    <!-- Compute / Security Node (Middle) -->
+    <rect x="76" y="41" width="28" height="13" rx="4" fill="#0B0D17" stroke="#818CF8" stroke-width="1.2"/>
+    <circle cx="82" cy="47.5" r="2.2" fill="#818CF8"/>
+    <line x1="87" y1="47.5" x2="99" y2="47.5" stroke="#CBD5E1" stroke-width="1.4" stroke-linecap="round"/>
+
+    <!-- Database / Storage Node (Bottom) -->
+    <rect x="76" y="55" width="28" height="13" rx="4" fill="#0B0D17" stroke="#10B981" stroke-width="1.2"/>
+    <circle cx="82" cy="61.5" r="2.2" fill="#10B981"/>
+    <line x1="87" y1="61.5" x2="96" y2="61.5" stroke="#A7F3D0" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- ================= Bottom: Terraform State Graph Status HUD ================= -->
+  <g filter="url(#tfSoftGlow)">
+    <rect x="24" y="76" width="80" height="24" rx="7" fill="#0B0D17" stroke="url(#tfPillGrad)" stroke-width="1.4"/>
+
+    <!-- Terraform Active Graph Node Status -->
+    <circle cx="34" cy="88" r="4.5" fill="#7B42BC" fill-opacity="0.25" stroke="#A855F7" stroke-width="1.2"/>
+    <!-- Micro Branch Icon -->
+    <path d="M 32 89.5 V 86.5 M 32 88 H 35 M 35 86.5 V 89.5" stroke="#C084FC" stroke-width="1.1" stroke-linecap="round"/>
+
+    <!-- Handcrafted Result Readout: "24 NODES" -->
+    <!-- '2' -->
+    <path d="M 42 85.5 C 42 84.5, 43 84, 44.2 84 C 45.4 84, 46 84.6, 46 85.5 C 46 87, 44.2 87.8, 42 89.5 H 46.5" 
+          stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- '4' -->
+    <path d="M 50.5 84 L 48.5 87.5 H 51.5 M 50.8 84 V 89.5" 
+          stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Sub-badge: "SYNCED" / DAG Status -->
+    <rect x="55" y="82.5" width="43" height="11" rx="3" fill="#1E293B" stroke="#334155" stroke-width="0.8"/>
+    <!-- 'D' -->
+    <path d="M 60 85 V 89.5 H 61.5 C 62.8 89.5, 63.5 88.6, 63.5 87.2 C 63.5 85.8, 62.8 85, 61.5 85 Z" stroke="#38BDF8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- 'A' -->
+    <path d="M 65 89.5 L 66.8 85 L 68.5 89.5 M 65.6 88.2 H 67.8" stroke="#38BDF8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- 'G' -->
+    <path d="M 72.5 86 C 72 85.2, 70.8 85, 70 85.8 C 69.2 86.6, 69.2 88, 70 88.8 C 70.8 89.6, 72 89.2, 72.5 88.5 V 87.2 H 71" stroke="#38BDF8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- Infrastructure Valid Pulse Dot -->
+    <circle cx="87" cy="87.5" r="1.3" fill="#10B981" filter="url(#tfSoftGlow)"/>
+    <circle cx="92" cy="87.5" r="1.3" fill="#38BDF8"/>
+  </g>
+
+  <!-- Terraform Violet Glint Sparkle (Top-Right) -->
+  <path d="M 102 21 
+           Q 102 25, 106 25 
+           Q 102 25, 102 29 
+           Q 102 25, 98 25 
+           Q 102 25, 102 21 Z" 
+        fill="#A855F7" 
+        filter="url(#tfSoftGlow)"/>
+
+  <!-- Ingestion Cyan Status Pip (Top-Left) -->
+  <circle cx="28" cy="27" r="1.8" fill="#38BDF8" opacity="0.8"/>
+</svg>

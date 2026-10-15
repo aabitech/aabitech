@@ -344,12 +344,12 @@ new #[Layout('layouts.app')] class extends Component
 
             {{-- Tool Introduction --}}
             <div class="min-w-0 flex-1">
-                <h1 class="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl lg:text-5xl">
+                <h1 class="text-xl font-bold tracking-tight text-slate-950 sm:text-xl lg:text-2xl">
                     {{ $this->tool->name }}
                 </h1>
 
                 @if ($this->tool->short_description)
-                    <p class="mt-3 max-w-3xl text-base leading-7 text-slate-600 sm:mt-4 sm:text-lg sm:leading-8">
+                    <p class="w-full ext-slate-600 ">
                         {{ $this->tool->short_description }}
                     </p>
                 @endif
@@ -387,9 +387,10 @@ new #[Layout('layouts.app')] class extends Component
                                         {{ $this->tool->name }}
                                     </h2>
 
-                                    <p class="mt-0.5 text-xs text-slate-500">
-                                        Online tool
-                                    </p>
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/90 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300">
+                                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                        Local Browser Engine
+                                    </span>
 
                                 </div>
 
