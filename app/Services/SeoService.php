@@ -193,10 +193,10 @@ class SeoService
     {
         $url = route('about');
 
-        $title = 'About AabiTech | Free Online Tools';
+        $title = 'About AabiTech | Free Online Developer & Web Utilitie';
 
         $description =
-            'Learn about AabiTech and its collection of practical browser-based online tools.';
+            'Discover AabiTech—a modern web utility platform offering free, client-side developer tools, text utilities, code converters, and everyday calculators.';
 
         return [
             'title' => $title,
@@ -274,10 +274,10 @@ class SeoService
     {
         $url = route('terms');
 
-        $title = 'Terms of Use | AabiTech';
+        $title = 'Terms of Use – Online Tools & Website Guidelines | AabiTech';
 
         $description =
-            'Read the AabiTech terms of use for information about using our website and online tools.';
+            "Review AabiTech's Terms of Use and service guidelines. Understand how our free web utilities, calculators, and client-side developer tools operate safely.";
 
         return [
             'title' => $title,
