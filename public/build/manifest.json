@@ -46,7 +46,7 @@
     "src": "node_modules/@wasm-zoo/qpdf/qpdf-core.wasm"
   },
   "node_modules/pdfjs-dist/legacy/build/pdf.mjs": {
-    "file": "assets/pdf-C6QeFBdY.js",
+    "file": "assets/pdf-eQ5F7SmK.js",
     "name": "pdf",
     "src": "node_modules/pdfjs-dist/legacy/build/pdf.mjs",
     "isDynamicEntry": true,
@@ -68,7 +68,7 @@
     ]
   },
   "resources/css/app.css": {
-    "file": "assets/app-DaneqOiP.css",
+    "file": "assets/app-BFMFt039.css",
     "name": "app",
     "names": [
       "app.css"
@@ -77,19 +77,19 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-BFZYi5uk.js",
+    "file": "assets/app-Cq9HduP7.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
   },
   "resources/js/passkeys.js": {
-    "file": "assets/passkeys-ZWACIUjA.js",
+    "file": "assets/passkeys-CsxEE3hN.js",
     "name": "passkeys",
     "src": "resources/js/passkeys.js",
     "isEntry": true
   },
   "resources/js/pdf-compressor.js": {
-    "file": "assets/pdf-compressor-C6werNah.js",
+    "file": "assets/pdf-compressor-CX9mXrK5.js",
     "name": "pdf-compressor",
     "src": "resources/js/pdf-compressor.js",
     "isEntry": true,
@@ -97,6 +97,9 @@
       "node_modules/pdfjs-dist/legacy/build/pdf.mjs",
       "node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs?url",
       "node_modules/@wasm-zoo/qpdf/index.mjs"
+    ],
+    "assets": [
+      "assets/pdf-image.worker-DbkVbb4Z.js"
     ]
   }
 }

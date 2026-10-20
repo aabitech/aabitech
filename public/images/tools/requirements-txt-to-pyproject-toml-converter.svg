@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="100%" height="100%" fill="none">
+  <defs>
+    <!-- Background Card Gradient -->
+    <linearGradient id="reqBg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141829" />
+      <stop offset="100%" stop-color="#0B0D17" />
+    </linearGradient>
+
+    <!-- Card Border Stroke Gradient (Python Blue/Yellow to Modern Cyan & Violet) -->
+    <linearGradient id="reqBorder" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.75" />
+      <stop offset="50%" stop-color="#FBBF24" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.6" />
+    </linearGradient>
+
+    <!-- requirements.txt File Sheet Gradient -->
+    <linearGradient id="txtSheetGrad" x1="24" y1="28" x2="54" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+
+    <!-- pyproject.toml Modern Config Sheet Gradient -->
+    <linearGradient id="tomlSheetGrad" x1="70" y1="28" x2="102" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B4B" />
+      <stop offset="50%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#080914" />
+    </linearGradient>
+
+    <!-- Migration / Conversion Flow Arrow Gradient -->
+    <linearGradient id="convArrowGrad" x1="56" y1="48" x2="72" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+
+    <!-- PEP 621 Standard Readout HUD Gradient -->
+    <linearGradient id="pepPillGrad" x1="24" y1="76" x2="104" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+
+    <!-- Glow Filters -->
+    <filter id="reqGlow" x="-20%" y="-20%" width="140%" height="140%" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <filter id="reqSoftGlow" x="-30%" y="-30%" width="160%" height="160%" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Ambient Glow Behind Container -->
+  <rect x="24" y="20" width="80" height="88" rx="24" fill="#38BDF8" opacity="0.16" filter="url(#reqGlow)" />
+
+  <!-- Base Glassmorphic Card -->
+  <rect x="16" y="16" width="96" height="96" rx="22" fill="url(#reqBg)" stroke="url(#reqBorder)" stroke-width="1.5" />
+
+  <!-- ================= Left: Legacy requirements.txt ================= -->
+  <g filter="url(#reqSoftGlow)">
+    <!-- File Sheet Container -->
+    <rect x="25" y="30" width="31" height="42" rx="4" fill="url(#txtSheetGrad)" stroke="#334155" stroke-width="1.1" />
+    
+    <!-- Top File Header Tab -->
+    <path d="M 25 34 C 25 31.8 26.8 30 29 30 H 43 L 47 34 H 52 C 54.2 34 56 35.8 56 38 V 40 H 25 Z" fill="#0284C7" fill-opacity="0.85" />
+    <circle cx="29" cy="35" r="0.9" fill="#FFFFFF" />
+    <line x1="32" y1="35" x2="41" y2="35" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" />
+
+    <!-- Pinned Dependency Line 1: fastapi==0.110 -->
+    <rect x="28" y="44" width="11" height="2" rx="1" fill="#38BDF8" />
+    <!-- '==' symbol -->
+    <line x1="41" y1="44.5" x2="43.5" y2="44.5" stroke="#94A3B8" stroke-width="0.8" />
+    <line x1="41" y1="45.5" x2="43.5" y2="45.5" stroke="#94A3B8" stroke-width="0.8" />
+    <rect x="45.5" y="44" width="7" height="2" rx="1" fill="#FBBF24" />
+
+    <!-- Pinned Dependency Line 2: pydantic>=2.6 -->
+    <rect x="28" y="50" width="13" height="2" rx="1" fill="#38BDF8" />
+    <!-- '>=' symbol -->
+    <path d="M 43 49.5 L 44.5 50.8 L 43 52 M 42 53 H 45" stroke="#94A3B8" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="47" y="50" width="6" height="2" rx="1" fill="#FBBF24" />
+
+    <!-- Pinned Dependency Line 3: uvicorn~=0.28 -->
+    <rect x="28" y="56" width="10" height="2" rx="1" fill="#38BDF8" />
+    <!-- '~=' symbol -->
+    <path d="M 40.5 56.5 C 41.5 55.5, 42.5 57.5, 43.5 56.5 M 40.5 58 H 43.5" stroke="#94A3B8" stroke-width="0.7" stroke-linecap="round" />
+    <rect x="45.5" y="56" width="7" height="2" rx="1" fill="#FBBF24" />
+
+    <!-- Pinned Dependency Line 4: httpx -->
+    <rect x="28" y="62" width="9" height="2" rx="1" fill="#64748B" opacity="0.7" />
+    <rect x="39" y="62" width="12" height="2" rx="1" fill="#64748B" opacity="0.5" />
+  </g>
+
+  <!-- ================= Center: Modern Conversion Flow ================= -->
+  <g filter="url(#reqSoftGlow)">
+    <!-- Conversion Wave Trace -->
+    <path d="M 57 43 C 62 40, 65 47, 70 43" stroke="url(#convArrowGrad)" stroke-width="1.6" stroke-linecap="round" fill="none" />
+
+    <!-- Main Transformation Arrow -->
+    <path d="M 58 51 L 70 51 M 67 48.5 L 70.5 51 L 67 53.5" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- ================= Right: Modern pyproject.toml (PEP 518 / 621) ================= -->
+  <g filter="url(#reqSoftGlow)">
+    <!-- File Sheet Container -->
+    <rect x="71" y="30" width="32" height="42" rx="4" fill="url(#tomlSheetGrad)" stroke="#8B5CF6" stroke-width="1.1" />
+
+    <!-- Top File Header Tab (Modern Violet) -->
+    <path d="M 71 34 C 71 31.8 72.8 30 75 30 H 89 L 93 34 H 99 C 101.2 34 103 35.8 103 38 V 40 H 71 Z" fill="#7C3AED" fill-opacity="0.85" />
+    <circle cx="75" cy="35" r="0.9" fill="#FBBF24" />
+    <line x1="78" y1="35" x2="89" y2="35" stroke="#F8FAFC" stroke-width="1" stroke-linecap="round" />
+
+    <!-- TOML Section Header: [project.dependencies] -->
+    <!-- '[' and ']' markers -->
+    <path d="M 75 43 H 74 V 47 H 75" stroke="#A855F7" stroke-width="0.9" stroke-linecap="round" />
+    <rect x="76.5" y="44" width="17" height="2" rx="1" fill="#C084FC" />
+    <path d="M 95 43 H 96 V 47 H 95" stroke="#A855F7" stroke-width="0.9" stroke-linecap="round" />
+
+    <!-- Structured Array Syntax: dependencies = [ ... ] -->
+    <!-- Line 1: "fastapi>=0.110" -->
+    <rect x="74" y="50" width="2" height="2" rx="0.5" fill="#38BDF8" />
+    <rect x="78" y="50" width="13" height="2" rx="1" fill="#38BDF8" />
+    <circle cx="93" cy="51" r="0.8" fill="#FBBF24" />
+
+    <!-- Line 2: "pydantic>=2.6" -->
+    <rect x="74" y="55" width="2" height="2" rx="0.5" fill="#38BDF8" />
+    <rect x="78" y="55" width="15" height="2" rx="1" fill="#38BDF8" />
+    <circle cx="95" cy="56" r="0.8" fill="#FBBF24" />
+
+    <!-- Line 3: "uvicorn" -->
+    <rect x="74" y="60" width="2" height="2" rx="0.5" fill="#38BDF8" />
+    <rect x="78" y="60" width="11" height="2" rx="1" fill="#38BDF8" />
+
+    <!-- Array Closing Bracket: "]" -->
+    <path d="M 74 65 H 76 V 67 H 74" stroke="#A855F7" stroke-width="0.9" stroke-linecap="round" />
+
+    <!-- Verified Standard Seal (PEP Compliance Check Node) -->
+    <circle cx="98" cy="65" r="4" fill="#0B0D17" stroke="#10B981" stroke-width="1.1" />
+    <path d="M 96.5 65 L 97.5 66 L 99.5 64" stroke="#34D399" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- ================= Bottom: PEP 621 Standard Readout HUD ================= -->
+  <g filter="url(#reqSoftGlow)">
+    <rect x="24" y="76" width="80" height="24" rx="7" fill="#0B0D17" stroke="url(#pepPillGrad)" stroke-width="1.4" />
+
+    <!-- Verified Status Check Icon -->
+    <circle cx="34" cy="88" r="4.5" fill="#10B981" fill-opacity="0.2" stroke="#10B981" stroke-width="1.2" />
+    <path d="M 32.5 88 L 33.8 89.3 L 36 86.8" stroke="#34D399" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Handcrafted Result Vector: "[project]" -->
+    <!-- '[' -->
+    <path d="M 43 85 H 41.5 V 91 H 43" stroke="#A855F7" stroke-width="1.1" stroke-linecap="round" />
+    
+    <!-- Vector Word "PEP" -->
+    <!-- 'P' -->
+    <path d="M 46 91 V 85 H 48.8 C 49.8 85, 50.4 85.5, 50.4 86.5 C 50.4 87.5, 49.8 88, 48.8 88 H 46" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- 'E' -->
+    <path d="M 53.5 85 H 56.5 M 53.5 88 H 55.5 M 53.5 91 H 56.5 M 53.5 85 V 91" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- 'P' -->
+    <path d="M 59 91 V 85 H 61.8 C 62.8 85, 63.4 85.5, 63.4 86.5 C 63.4 87.5, 62.8 88, 61.8 88 H 59" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Sub-badge: "621 TOML" -->
+    <rect x="67" y="82.5" width="31" height="11" rx="3" fill="#1E293B" stroke="#334155" stroke-width="0.8" />
+    <!-- '6' -->
+    <path d="M 73.5 85.5 C 72.8 85, 71.8 85.5, 71.5 86.8 C 71.8 86.4, 72.4 86.2, 73 86.5 C 73.6 86.8, 73.8 87.5, 73.8 88.2 C 73.8 89.2, 73 89.8, 72.2 89.8 C 71.2 89.8, 70.8 88.8, 70.8 87.5 C 70.8 85.8, 71.8 84.8, 73.2 84.8" stroke="#38BDF8" stroke-width="0.9" stroke-linecap="round" />
+    <!-- '2' -->
+    <path d="M 75.8 86 C 75.8 85.2, 76.5 84.8, 77.2 84.8 C 78 84.8, 78.5 85.2, 78.5 85.8 C 78.5 87, 77 87.8, 75.8 89 H 78.8" stroke="#38BDF8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- '1' -->
+    <line x1="81" y1="85.5" x2="81.8" y2="84.8" stroke="#38BDF8" stroke-width="0.9" stroke-linecap="round" />
+    <line x1="81.8" y1="84.8" x2="81.8" y2="89" stroke="#38BDF8" stroke-width="0.9" stroke-linecap="round" />
+
+    <!-- PEP / Modern Packaging Pulse Nodes -->
+    <circle cx="89" cy="87.5" r="1.2" fill="#FBBF24" />
+    <circle cx="94" cy="87.5" r="1.2" fill="#10B981" filter="url(#reqSoftGlow)" />
+  </g>
+
+  <!-- Python Gold Sparkle Accent (Top-Right) -->
+  <path d="M 102 21 
+           Q 102 25, 106 25 
+           Q 102 25, 102 29 
+           Q 102 25, 98 25 
+           Q 102 25, 102 21 Z" fill="#FBBF24" filter="url(#reqSoftGlow)" />
+
+  <!-- Python Blue Status Pip (Top-Left) -->
+  <circle cx="28" cy="27" r="1.8" fill="#38BDF8" opacity="0.8" />
+</svg>

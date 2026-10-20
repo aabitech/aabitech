@@ -28,6 +28,7 @@ new #[Layout('layouts.app')] class extends Component
         'json-to-pydantic-converter' => 'tools.developer-tools.json-to-pydantic-converter',
         'rag-chunking-simulator' => 'tools.developer-tools.rag-chunking-simulator',
         'terraform-opentofu-state-visualizer' => 'tools.developer-tools.terraform-state-visualizer',
+        'requirements-txt-to-pyproject-toml-converter' => 'tools.developer-tools.requirements-txt-to-pyproject-toml-converter',
 
         // Text Tools
         'character-counter' => 'tools.text-tools.character-counter',

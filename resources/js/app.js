@@ -32,7 +32,17 @@
 */
 
 import './tools/json-to-pydantic-converter.js';
- import './tools/ragChunkingSimulator';
+import './tools/ragChunkingSimulator';
+import './tools/requirements-txt-to-pyproject-toml-converter.js';
+import requirementsTxtToPyprojectTomlConverter from './tools/requirements-txt-to-pyproject-toml-converter.js';
+
+document.addEventListener('alpine:init', () => {
+    window.Alpine.data(
+        'requirementsTxtToPyprojectTomlConverter',
+        requirementsTxtToPyprojectTomlConverter
+    );
+});
+
 document.addEventListener('click', async (event) => {
     const copyButton = event.target.closest(
         '[data-copy], [data-copy-text], [data-copy-target]'
