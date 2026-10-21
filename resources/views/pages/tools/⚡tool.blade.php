@@ -59,7 +59,10 @@ new #[Layout('layouts.app')] class extends Component
         'timestamp-converter' => 'tools.date-time-tools.timestamp-converter',
 
         //PFD Tools
-        'pdf-compressor' => 'tools.pdf.pdf-compressor'
+        'pdf-compressor' => 'tools.pdf.pdf-compressor',
+
+        //Student Tools
+        'karnaugh-map-solver' => 'tools.student-tools.karnaugh-map-solver'
     ];
 
     public function mount(string $slug): void
@@ -384,9 +387,9 @@ new #[Layout('layouts.app')] class extends Component
 
                                 <div class="min-w-0">
 
-                                    <h2 class="truncate text-sm font-semibold text-slate-900">
+                                    {{-- <h2 class="truncate text-sm font-semibold text-slate-900">
                                         {{ $this->tool->name }}
-                                    </h2>
+                                    </h2> --}}
 
                                     <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/90 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300">
                                     <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
