@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="100%" height="100%" fill="none">
+  <defs>
+    <!-- Background Card Gradient -->
+    <linearGradient id="bsTwBg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141829" />
+      <stop offset="100%" stop-color="#0B0D17" />
+    </linearGradient>
+
+    <!-- Card Border Stroke Gradient (Bootstrap Purple to Tailwind Cyan & Emerald) -->
+    <linearGradient id="bsTwBorder" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7952B3" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.7" />
+    </linearGradient>
+
+    <!-- Bootstrap 'B' Shield Gradients -->
+    <linearGradient id="bsShieldGrad" x1="26" y1="28" x2="54" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="50%" stop-color="#7952B3" />
+      <stop offset="100%" stop-color="#4C1D95" />
+    </linearGradient>
+
+    <!-- Tailwind Dual Wave Gradients -->
+    <linearGradient id="twWavePrimary" x1="72" y1="32" x2="98" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+    <linearGradient id="twWaveSecondary" x1="80" y1="42" x2="104" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+
+    <!-- Transformation Flow Vectors -->
+    <linearGradient id="transBridge" x1="52" y1="48" x2="72" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7952B3" />
+      <stop offset="50%" stop-color="#818CF8" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+
+    <!-- Mapping Token Banner Gradient -->
+    <linearGradient id="mapPillGrad" x1="24" y1="76" x2="104" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7952B3" />
+      <stop offset="50%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+
+    <!-- Glow Filters -->
+    <filter id="bsTwGlow" x="-20%" y="-20%" width="140%" height="140%" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <filter id="bsTwSoftGlow" x="-30%" y="-30%" width="160%" height="160%" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Ambient Glow Behind Container -->
+  <rect x="24" y="20" width="80" height="88" rx="24" fill="#7952B3" opacity="0.18" filter="url(#bsTwGlow)" />
+
+  <!-- Base Glassmorphic Card -->
+  <rect x="16" y="16" width="96" height="96" rx="22" fill="url(#bsTwBg)" stroke="url(#bsTwBorder)" stroke-width="1.5" />
+
+  <!-- ================= Left: Bootstrap Emblem (Input Framework) ================= -->
+  <g filter="url(#bsTwSoftGlow)">
+    <!-- Squircle Shield -->
+    <rect x="25" y="30" width="31" height="35" rx="8" fill="url(#bsShieldGrad)" stroke="#A78BFA" stroke-width="1.2" />
+    
+    <!-- Bold 'B' Glyph -->
+    <path d="M 35 37 H 42 C 45 37 47 38.5 47 41 C 47 42.8 45.6 44 43.8 44.5 C 46.2 45 47.5 46.5 47.5 48.8 C 47.5 51.5 45.2 53 42 53 H 35 V 37 Z M 38.2 40.2 V 43.5 H 41.5 C 42.8 43.5 43.8 42.8 43.8 41.8 C 43.8 40.8 42.8 40.2 41.5 40.2 H 38.2 Z M 38.2 46.5 V 49.8 H 42 C 43.4 49.8 44.4 49 44.4 48 C 44.4 47 43.4 46.5 42 46.5 H 38.2 Z" fill="#FFFFFF" />
+
+    <!-- Bootstrap Tag Indicator: "v5.3" -->
+    <rect x="25" y="68" width="31" height="6" rx="2.5" fill="#0B0D17" stroke="#6D28D9" stroke-width="0.8" />
+    <circle cx="28.5" cy="71" r="1.1" fill="#A78BFA" />
+    <line x1="32" y1="71" x2="42" y2="71" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" />
+    <line x1="44" y1="71" x2="52" y2="71" stroke="#7952B3" stroke-width="1" stroke-linecap="round" />
+  </g>
+
+  <!-- ================= Center: Translation & Migration Flow ================= -->
+  <g filter="url(#bsTwSoftGlow)">
+    <!-- Upper Motion Curve -->
+    <path d="M 58 41 C 63 38, 66 45, 71 42" stroke="url(#transBridge)" stroke-width="1.6" stroke-linecap="round" fill="none" />
+    
+    <!-- Main Migration Arrow -->
+    <path d="M 58 49 L 70 49 M 67 46.5 L 70.5 49 L 67 51.5" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- ================= Right: Tailwind CSS Emblem (Output Framework) ================= -->
+  <g filter="url(#bsTwSoftGlow)">
+    <!-- Tailwind Wave Base Container Shield -->
+    <rect x="72" y="30" width="31" height="35" rx="8" fill="#0F172A" stroke="#06B6D4" stroke-width="1.2" />
+
+    <!-- Tailwind Dual Fluid Waves -->
+    <!-- Primary Upper Wave -->
+    <path d="M 83.5 38 
+             C 80 38, 77 40, 76 42.5 
+             C 77.8 41.5, 79.8 41.8, 80.8 43 
+             C 82 44.2, 83 45.2, 85 45.2 
+             C 88 45.2, 90 42.8, 91 40.2 
+             C 89.2 41.2, 87.2 40.8, 86.2 39.8 
+             C 85.2 38.8, 84.5 38, 83.5 38 Z" fill="url(#twWavePrimary)" />
+
+    <!-- Secondary Lower Wave -->
+    <path d="M 91.5 43.5 
+             C 88.5 43.5, 86.5 45.2, 85.8 47.2 
+             C 87.2 46.5, 88.8 46.8, 89.5 47.8 
+             C 90.5 48.8, 91.2 49.5, 92.8 49.5 
+             C 95.2 49.5, 97 47.5, 97.8 45.5 
+             C 96.2 46.2, 94.8 45.8, 94 45 
+             C 93.2 44.2, 92.5 43.5, 91.5 43.5 Z" fill="url(#twWaveSecondary)" />
+
+    <!-- Tailwind Utility Status Tag: "v3 / v4" -->
+    <rect x="72" y="68" width="31" height="6" rx="2.5" fill="#0B0D17" stroke="#0284C7" stroke-width="0.8" />
+    <circle cx="75.5" cy="71" r="1.1" fill="#22D3EE" />
+    <line x1="79" y1="71" x2="89" y2="71" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" />
+    <line x1="91" y1="71" x2="99" y2="71" stroke="#06B6D4" stroke-width="1" stroke-linecap="round" />
+  </g>
+
+  <!-- ================= Bottom: Class Mapping Converter HUD ================= -->
+  <!-- Demonstrates class conversion: d-flex / btn -> flex / inline-flex -->
+  <g filter="url(#bsTwSoftGlow)">
+    <rect x="24" y="76" width="80" height="24" rx="7" fill="#0B0D17" stroke="url(#mapPillGrad)" stroke-width="1.4" />
+
+    <!-- Converted Check Status Dot -->
+    <circle cx="34" cy="88" r="4.5" fill="#7952B3" fill-opacity="0.25" stroke="#A78BFA" stroke-width="1.2" />
+    <path d="M 32.5 88 L 33.8 89.3 L 36 86.8" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Left Token (Bootstrap Class): "d-flex" -->
+    <g opacity="0.95">
+      <path d="M 42 85.5 V 90.5 H 43.8 C 45 90.5, 45.8 89.5, 45.8 88 C 45.8 86.5, 45 85.5, 43.8 85.5 Z" stroke="#A78BFA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+      <line x1="47.5" y1="88" x2="49.5" y2="88" stroke="#A78BFA" stroke-width="1" stroke-linecap="round" />
+      <!-- 'f' -->
+      <path d="M 52.5 85.5 C 51.8 85.5, 51.5 86, 51.5 86.8 V 90.5 M 50.8 87.5 H 52.8" stroke="#A78BFA" stroke-width="0.9" stroke-linecap="round" />
+    </g>
+
+    <!-- Converter Arrow Indicator: '->' -->
+    <path d="M 56.5 88 H 60.5 M 59 86.2 L 61 88 L 59 89.8" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Right Token (Tailwind Class): "flex" -->
+    <rect x="64" y="82.5" width="34" height="11" rx="3" fill="#1E293B" stroke="#334155" stroke-width="0.8" />
+    <!-- 'f' -->
+    <path d="M 70 85 C 69.4 85, 69 85.5, 69 86.2 V 90 M 68.2 86.8 H 70.4" stroke="#22D3EE" stroke-width="0.9" stroke-linecap="round" />
+    <!-- 'l' -->
+    <line x1="72" y1="84.5" x2="72" y2="90" stroke="#22D3EE" stroke-width="0.9" stroke-linecap="round" />
+    <!-- 'x' -->
+    <path d="M 74.5 86.5 L 77.5 90 M 77.5 86.5 L 74.5 90" stroke="#22D3EE" stroke-width="0.9" stroke-linecap="round" />
+
+    <!-- Live Sync Status Pips -->
+    <circle cx="85" cy="88" r="1.2" fill="#06B6D4" />
+    <circle cx="91" cy="88" r="1.2" fill="#10B981" filter="url(#bsTwSoftGlow)" />
+  </g>
+
+  <!-- Tailwind Cyan Sparkle Flare (Top-Right) -->
+  <path d="M 102 21 
+           Q 102 25, 106 25 
+           Q 102 25, 102 29 
+           Q 102 25, 98 25 
+           Q 102 25, 102 21 Z" fill="#06B6D4" filter="url(#bsTwSoftGlow)" />
+
+  <!-- Bootstrap Violet Logic Node (Top-Left) -->
+  <circle cx="28" cy="27" r="1.8" fill="#A78BFA" opacity="0.8" />
+</svg>

@@ -35,7 +35,7 @@ import './tools/json-to-pydantic-converter.js';
 import './tools/ragChunkingSimulator';
 import './tools/requirements-txt-to-pyproject-toml-converter.js';
 import requirementsTxtToPyprojectTomlConverter from './tools/requirements-txt-to-pyproject-toml-converter.js';
-
+import './tools/bootstrap-to-tailwind-converter.js';
 document.addEventListener('alpine:init', () => {
     window.Alpine.data(
         'requirementsTxtToPyprojectTomlConverter',
