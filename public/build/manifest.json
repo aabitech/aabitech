@@ -28,7 +28,7 @@
     "src": "_instrument-sans-600-normal-B9e8oLYv.woff"
   },
   "node_modules/@wasm-zoo/qpdf/index.mjs": {
-    "file": "assets/qpdf-D2eXzd35.js",
+    "file": "assets/qpdf-rK6sweqw.js",
     "name": "qpdf",
     "src": "node_modules/@wasm-zoo/qpdf/index.mjs",
     "isDynamicEntry": true,
@@ -46,13 +46,10 @@
     "src": "node_modules/@wasm-zoo/qpdf/qpdf-core.wasm"
   },
   "node_modules/pdfjs-dist/legacy/build/pdf.mjs": {
-    "file": "assets/pdf-eQ5F7SmK.js",
+    "file": "assets/pdf-DgMHKLtX.js",
     "name": "pdf",
     "src": "node_modules/pdfjs-dist/legacy/build/pdf.mjs",
-    "isDynamicEntry": true,
-    "imports": [
-      "resources/js/pdf-compressor.js"
-    ]
+    "isDynamicEntry": true
   },
   "node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs": {
     "file": "assets/pdf.worker.min-Dkey6ZUl.mjs",
@@ -68,7 +65,7 @@
     ]
   },
   "resources/css/app.css": {
-    "file": "assets/app-BOBjZsiO.css",
+    "file": "assets/app-Cd3NBpDJ.css",
     "name": "app",
     "names": [
       "app.css"
@@ -77,7 +74,7 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-C-430zZo.js",
+    "file": "assets/app-CVZEyvDK.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
@@ -89,7 +86,7 @@
     "isEntry": true
   },
   "resources/js/pdf-compressor.js": {
-    "file": "assets/pdf-compressor-CX9mXrK5.js",
+    "file": "assets/pdf-compressor-CsOq7iWC.js",
     "name": "pdf-compressor",
     "src": "resources/js/pdf-compressor.js",
     "isEntry": true,

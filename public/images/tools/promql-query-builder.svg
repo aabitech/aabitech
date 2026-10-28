@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="100%" height="100%" fill="none">
+  <defs>
+    <!-- Background Card Gradient -->
+    <linearGradient id="promBg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141829" />
+      <stop offset="100%" stop-color="#0B0D17" />
+    </linearGradient>
+
+    <!-- Card Border Stroke Gradient (Prometheus Flame Orange to Metrics Cyan & Emerald) -->
+    <linearGradient id="promBorder" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6522C" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.6" />
+    </linearGradient>
+
+    <!-- Prometheus Flame Torch Gradient -->
+    <linearGradient id="flameGrad" x1="28" y1="28" x2="56" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F97316" />
+      <stop offset="50%" stop-color="#E6522C" />
+      <stop offset="100%" stop-color="#9A3412" />
+    </linearGradient>
+
+    <!-- Inner Core Gleam -->
+    <linearGradient id="flameCoreGrad" x1="36" y1="38" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="60%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+
+    <!-- Time Series Telemetry Waveforms -->
+    <linearGradient id="chartWaveGrad" x1="68" y1="30" x2="102" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="60%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+
+    <!-- Time Series Grid Fill -->
+    <linearGradient id="chartFillGrad" x1="68" y1="42" x2="68" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Query Function HUD Pill Gradient -->
+    <linearGradient id="promPillGrad" x1="24" y1="76" x2="104" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6522C" />
+      <stop offset="50%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+
+    <!-- Glow Filters -->
+    <filter id="promGlow" x="-20%" y="-20%" width="140%" height="140%" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <filter id="promSoftGlow" x="-30%" y="-30%" width="160%" height="160%" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Ambient Glow Behind Container -->
+  <rect x="24" y="20" width="80" height="88" rx="24" fill="#E6522C" opacity="0.18" filter="url(#promGlow)" />
+
+  <!-- Base Glassmorphic Card -->
+  <rect x="16" y="16" width="96" height="96" rx="22" fill="url(#promBg)" stroke="url(#promBorder)" stroke-width="1.5" />
+
+  <!-- ================= Left: Prometheus Torch / Flame Motif ================= -->
+  <g filter="url(#promSoftGlow)">
+    <!-- Torch Crucible Bowl -->
+    <path d="M 31 53 C 31 60, 51 60, 51 53 L 49 57 C 49 61, 33 61, 33 57 Z" fill="#334155" stroke="#475569" stroke-width="0.8" />
+    <ellipse cx="41" cy="53" rx="10" ry="2.5" fill="#1E293B" stroke="#64748B" stroke-width="1" />
+
+    <!-- Outer Prometheus Flame Silhouette -->
+    <path d="M 41 27 
+             C 47 34, 52 39, 52 46 
+             C 52 52, 47 55, 41 55 
+             C 35 55, 30 52, 30 46 
+             C 30 41, 34 37, 36 34 
+             C 36 37, 38 39, 41 39 
+             C 41 35, 39 31, 41 27 Z" fill="url(#flameGrad)" stroke="#FB923C" stroke-width="1.1" stroke-linejoin="round" />
+
+    <!-- Inner Core Hearth Flame -->
+    <path d="M 41 39 
+             C 44 42, 46 45, 46 48 
+             C 46 51, 44 53, 41 53 
+             C 38 53, 36 51, 36 48 
+             C 36 45, 39 43, 41 39 Z" fill="url(#flameCoreGrad)" />
+
+    <!-- Metrics Engine Status Tag: "TSDB" -->
+    <rect x="26" y="68" width="31" height="6" rx="2.5" fill="#0B0D17" stroke="#9A3412" stroke-width="0.8" />
+    <circle cx="29.5" cy="71" r="1.1" fill="#F97316" />
+    <line x1="33" y1="71" x2="43" y2="71" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" />
+    <line x1="45" y1="71" x2="53" y2="71" stroke="#E6522C" stroke-width="1" stroke-linecap="round" />
+  </g>
+
+  <!-- ================= Center: Metric Vector Evaluation Flow ================= -->
+  <g filter="url(#promSoftGlow)">
+    <!-- Instant Vector to Range Vector Curve -->
+    <path d="M 54 42 C 58 39, 61 46, 67 42" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" fill="none" />
+    <path d="M 54 50 L 66 50 M 63 47.5 L 66.5 50 L 63 52.5" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- ================= Right: Grafana/Prometheus Time Series Metrics Grid ================= -->
+  <g filter="url(#promSoftGlow)">
+    <!-- Monitor Screen / Line Chart Panel -->
+    <rect x="69" y="30" width="34" height="36" rx="5" fill="#0B0D17" stroke="#334155" stroke-width="1.2" />
+
+    <!-- Graph Axis Coordinates & Grid Lines -->
+    <line x1="73" y1="34" x2="99" y2="34" stroke="#1E293B" stroke-width="0.8" stroke-dasharray="2 1.5" />
+    <line x1="73" y1="44" x2="99" y2="44" stroke="#1E293B" stroke-width="0.8" stroke-dasharray="2 1.5" />
+    <line x1="73" y1="54" x2="99" y2="54" stroke="#1E293B" stroke-width="0.8" stroke-dasharray="2 1.5" />
+    
+    <!-- Time-Series Chart Fill Area Under Curve -->
+    <path d="M 73 56 
+             L 77 50 
+             L 82 52 
+             L 87 41 
+             L 92 45 
+             L 98 36 
+             V 60 H 73 Z" fill="url(#chartFillGrad)" />
+
+    <!-- Primary Metric Rate Polyline Curve: rate(http_requests_total[5m]) -->
+    <path d="M 73 56 
+             L 77 50 
+             L 82 52 
+             L 87 41 
+             L 92 45 
+             L 98 36" stroke="url(#chartWaveGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+    <!-- High-Water / Alert Threshold (PromQL > 0.8 Threshold Line) -->
+    <line x1="73" y1="39" x2="99" y2="39" stroke="#E6522C" stroke-width="1" stroke-dasharray="2 2" stroke-linecap="round" />
+
+    <!-- Active Probe Data Points -->
+    <circle cx="87" cy="41" r="1.8" fill="#22D3EE" stroke="#0B0D17" stroke-width="0.8" />
+    <circle cx="98" cy="36" r="1.8" fill="#10B981" stroke="#0B0D17" stroke-width="0.8" />
+  </g>
+
+  <!-- ================= Bottom: PromQL Function Syntax HUD ================= -->
+  <!-- Formula: rate(http_requests[5m]) -->
+  <g filter="url(#promSoftGlow)">
+    <rect x="24" y="76" width="80" height="24" rx="7" fill="#0B0D17" stroke="url(#promPillGrad)" stroke-width="1.4" />
+
+    <!-- PromQL Vector / Query Status Node -->
+    <circle cx="34" cy="88" r="4.5" fill="#E6522C" fill-opacity="0.25" stroke="#F97316" stroke-width="1.2" />
+    <!-- Terminal Prompt '>' Icon -->
+    <path d="M 32.5 86 L 34.5 88 L 32.5 90" stroke="#FBBF24" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- PromQL Function Keyword: "rate(" -->
+    <g opacity="0.95">
+      <!-- 'r' -->
+      <path d="M 42 87 V 90.5 M 42 88 C 42.5 87.2, 43.5 87.2, 44.5 87.5" stroke="#F97316" stroke-width="1" stroke-linecap="round" />
+      <!-- 'a' -->
+      <path d="M 48 87.5 C 47.8 87, 46.2 87, 46.2 88.2 C 46.2 89.5, 48 89.2, 48 90.5 M 48 87 V 90.5" stroke="#F97316" stroke-width="1" stroke-linecap="round" />
+      <!-- 't' -->
+      <line x1="50.5" y1="86" x2="50.5" y2="90.5" stroke="#F97316" stroke-width="1" stroke-linecap="round" />
+      <line x1="49.5" y1="87.5" x2="52" y2="87.5" stroke="#F97316" stroke-width="1" stroke-linecap="round" />
+      <!-- 'e' -->
+      <path d="M 55.5 88.8 H 53.2 C 53.2 87.5, 55.2 87, 55.5 88 M 53.2 89.2 C 53.5 90.5, 55.5 90.2, 55.5 89.8" stroke="#F97316" stroke-width="1" stroke-linecap="round" />
+      <!-- '(' -->
+      <path d="M 57.5 85.5 C 56.5 87, 56.5 89, 57.5 90.5" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" />
+    </g>
+
+    <!-- Range Vector Pill: "[5m])" -->
+    <rect x="60" y="82.5" width="37" height="11" rx="3" fill="#1E293B" stroke="#334155" stroke-width="0.8" />
+    <!-- '[' -->
+    <path d="M 64.5 85 H 63.5 V 90 H 64.5" stroke="#38BDF8" stroke-width="0.9" stroke-linecap="round" />
+    <!-- '5' -->
+    <path d="M 69 85.5 H 66.5 V 87.5 C 66.5 87.5, 67.2 87.2, 68 87.2 C 68.8 87.2, 69.4 87.8, 69.4 88.6 C 69.4 89.4, 68.8 90, 67.8 90 C 67 90, 66.5 89.5, 66.2 89.2" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- 'm' -->
+    <path d="M 72 87 V 90 M 72 87.5 C 72.8 86.8, 74 86.8, 74.5 87.5 V 90 M 74.5 87.5 C 75.2 86.8, 76.5 86.8, 77 87.5 V 90" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" />
+    <!-- ']' -->
+    <path d="M 79 85 H 80 V 90 H 79" stroke="#38BDF8" stroke-width="0.9" stroke-linecap="round" />
+    <!-- ')' -->
+    <path d="M 82 85.5 C 83 87, 83 89, 82 90.5" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" />
+
+    <!-- SRE Monitoring Pulse Pips -->
+    <circle cx="88.5" cy="88" r="1.2" fill="#38BDF8" />
+    <circle cx="93.5" cy="88" r="1.2" fill="#10B981" filter="url(#promSoftGlow)" />
+  </g>
+
+  <!-- Prometheus Flame Sparkle Flare (Top-Right) -->
+  <path d="M 102 21 
+           Q 102 25, 106 25 
+           Q 102 25, 102 29 
+           Q 102 25, 98 25 
+           Q 102 25, 102 21 Z" fill="#F97316" filter="url(#promSoftGlow)" />
+
+  <!-- TSDB Query Node Pip (Top-Left) -->
+  <circle cx="28" cy="27" r="1.8" fill="#F97316" opacity="0.8" />
+</svg>

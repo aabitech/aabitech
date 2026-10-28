@@ -39,3 +39,4 @@ yarn-error.log
 
 # Lint
 .lint/tmp/
+.vitest/
