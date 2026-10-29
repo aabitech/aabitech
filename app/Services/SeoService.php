@@ -411,13 +411,38 @@ class SeoService
             '@context' => 'https://schema.org',
 
             '@graph' => [
-                [
+                array_filter([
                     '@type' => 'Organization',
                     '@id' => $organizationId,
                     'name' => $siteName,
                     'url' => $siteUrl . '/',
                     'logo' => $logo,
-                ],
+                    'email' => config(
+                        'services.aabitech.contact_email',
+                        config('mail.from.address', 'iqbal@aabitech.com')
+                    ),
+                    // Set these in config/services.php only after confirming public business details.
+                    'telephone' => config('services.aabitech.telephone'),
+                    'address' => config('services.aabitech.address'),
+                    // These profiles are linked from the existing site footer.
+                    'sameAs' => [
+                        'https://github.com/aabitech',
+                        'https://www.linkedin.com/company/aabi-tech/home/',
+                        'https://www.youtube.com/@CSwithSirIqbal',
+                        'https://x.com/aabitech',
+                        'https://web.facebook.com/profile.php?id=61591616891693',
+                        'https://instagram.com/aabitech2026',
+                    ],
+                    'contactPoint' => [
+                        '@type' => 'ContactPoint',
+                        'contactType' => 'customer support',
+                        'email' => config(
+                            'services.aabitech.contact_email',
+                            config('mail.from.address', 'iqbal@aabitech.com')
+                        ),
+                        'availableLanguage' => ['English'],
+                    ],
+                ], static fn ($value) => $value !== null && $value !== '' && $value !== []),
 
                 [
                     '@type' => 'WebSite',

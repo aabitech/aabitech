@@ -727,6 +727,10 @@
                         students, writers, creators and everyday tasks.
                     </p>
 
+                    <p class="mt-3 text-sm text-slate-200">
+                        Contact: <a class="cursor-pointer underline decoration-slate-500 underline-offset-4 hover:text-white" href="mailto:iqbal@aabitech.com">iqbal@aabitech.com</a>
+                    </p>
+
                     {{-- Social Media Links --}}
                     <div class="mt-6">
                         <h2 class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
@@ -965,6 +969,55 @@
     @livewireScripts
 
     @stack('scripts')
+
+    {{-- WebMCP: register public, read-only AabiTech discovery tools when supported by the browser. --}}
+    <script>
+        (() => {
+            const modelContext = navigator.modelContext;
+            if (!modelContext || typeof modelContext.registerTool !== 'function') return;
+
+            const callMcpTool = async (name, args = {}) => {
+                const response = await fetch('/mcp', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json, text/event-stream',
+                        'MCP-Protocol-Version': '2025-06-18'
+                    },
+                    body: JSON.stringify({
+                        jsonrpc: '2.0', id: crypto.randomUUID(), method: 'tools/call',
+                        params: { name, arguments: args }
+                    })
+                });
+                if (!response.ok) throw new Error('AabiTech tool request failed.');
+                const payload = await response.json();
+                if (payload.error) throw new Error(payload.error.message || 'Tool request failed.');
+                return payload.result;
+            };
+
+            try {
+                modelContext.registerTool({
+                    name: 'aabitech_site_info',
+                    description: 'Get public information and contact details for AabiTech.',
+                    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+                    execute: () => callMcpTool('aabitech_site_info')
+                });
+                modelContext.registerTool({
+                    name: 'aabitech_search_tools',
+                    description: 'Search AabiTech’s public online tools catalogue by tool name or task. Read-only.',
+                    inputSchema: {
+                        type: 'object',
+                        properties: { query: { type: 'string', minLength: 1, maxLength: 100, description: 'Tool name or task to search for.' } },
+                        required: ['query'], additionalProperties: false
+                    },
+                    execute: ({ query }) => callMcpTool('aabitech_search_tools', { query })
+                });
+            } catch (error) {
+                // Browser implementations may differ; do not interrupt normal page rendering.
+                console.debug('AabiTech WebMCP registration unavailable in this browser.', error);
+            }
+        })();
+    </script>
 
     <x-cookie-banner />
 

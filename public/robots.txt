@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# Content usage preferences for compatible crawlers and agents.
+Content-Signal: search=yes, ai-train=no
+
 Sitemap: https://aabitech.com/sitemap.xml
