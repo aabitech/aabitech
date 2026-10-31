@@ -1107,7 +1107,7 @@ function bootstrapToTailwindConverter() {
                 .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
                 .replace(/\s(srcdoc|formaction)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
                 .replace(/javascript\s*:/gi, '');
-            return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script defer src="https://cdn.tailwindcss.com"><\/script><style>body{font-family:ui-sans-serif,system-ui;padding:1rem;color:#0f172a}*{box-sizing:border-box}</style></head><body>${safeOutput}</body></html>`;
+            return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.tailwindcss.com"><\/script><style>body{font-family:ui-sans-serif,system-ui;padding:1rem;color:#0f172a}*{box-sizing:border-box}</style></head><body>${safeOutput}</body></html>`;
         },
 
         loadExample() {
