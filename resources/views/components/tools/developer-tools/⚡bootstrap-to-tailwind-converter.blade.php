@@ -14,7 +14,6 @@ new class extends Component {
     class="bt-converter w-full space-y-2.5"
     aria-label="Bootstrap to Tailwind CSS Converter Workspace"
 >
-@assets
     <style>
         .bt-converter [x-cloak] { display: none !important; }
         .bt-converter .bt-toolbar { scrollbar-width: none; -ms-overflow-style: none; }
@@ -54,7 +53,6 @@ new class extends Component {
             .bt-converter .bt-highlight, .bt-converter .bt-code-input { padding: .75rem; font-size: 12px; }
         }
     </style>
-    @endassets
 
     <!-- Live region for screen-reader announcements -->
     <div class="sr-only" aria-live="polite" aria-atomic="true">
@@ -278,38 +276,73 @@ new class extends Component {
                 <p class="text-lg font-bold text-slate-900 dark:text-white" x-text="stats.confidence === null ? '—' : stats.confidence + '%'"></p>
             </div>
             <div class="mt-3 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div class="h-full rounded-full bg-indigo-600 transition-all duration-300" role="progressbar" aria-labelledby="bt-coverage-heading" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="stats.confidence ?? 0" :style="'width:' + (stats.confidence ?? 0) + '%'"></div></div>
-            <p class="mt-2 text-xs text-slate-600 dark:text-slate-400">Approximated classes (such as <code>container</code>, <code>row</code>, <code>col-*</code>, <code>btn</code>, and <code>badge</code>) are translated into composite Tailwind utilities and listed below for verification.</p>
+            <p class="mt-2 text-xs text-slate-600 dark:text-slate-400">Approximated classes (such as <code>container</code>, <code>row</code>, <code>col-*</code>, <code>btn</code>, and <code>badge</code>) are translated into composite Tailwind utilities and listed in the diagnostics accordion below.</p>
         </section>
 
-        <section class="rounded-xl border border-slate-200 p-4 dark:border-slate-800" aria-labelledby="bt-diagnostics-heading">
-            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div><h3 id="bt-diagnostics-heading" class="font-semibold text-slate-900 dark:text-white">Bootstrap to Tailwind conversion diagnostics</h3><p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Inspect exact utility matches, responsive grid approximations, and interactive classes preserved for manual migration.</p></div>
-                <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter class conversion diagnostics">
-                    <template x-for="filter in ['all','exact','approximate','unsupported']" :key="filter">
-                        <button
-                            type="button"
-                            @click="diagnosticFilter = filter"
-                            :aria-pressed="(diagnosticFilter === filter).toString()"
-                            :class="diagnosticFilter === filter ? 'is-active border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'"
-                            class="bt-action cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-semibold capitalize"
-                            x-text="filter === 'all' ? 'All' : filter"
-                        ></button>
-                    </template>
-                </div>
-            </div>
-            <p x-show="filteredDiagnostics.length === 0" class="mt-3 rounded-lg bg-slate-50 p-3 text-sm text-slate-600 dark:bg-slate-900 dark:text-slate-400" x-text="diagnostics.length === 0 ? 'No Bootstrap-specific classes requiring review were detected.' : 'No diagnostics match this filter.'"></p>
-            <ul class="mt-3 space-y-3" aria-label="Detected class mappings">
-                <template x-for="item in filteredDiagnostics" :key="item.key">
-                    <li class="bt-diagnostic border-t border-slate-100 pt-3 first:border-0 first:pt-0 dark:border-slate-800">
-                        <div class="flex flex-wrap items-start justify-between gap-2">
-                            <code class="break-all rounded bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-800 dark:bg-slate-800 dark:text-slate-200" x-text="item.original"></code>
-                            <span class="rounded-md px-2 py-1 text-xs font-semibold capitalize" :class="{'bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300': item.status === 'exact', 'bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-300': item.status === 'approximate', 'bg-rose-50 text-rose-800 dark:bg-rose-950 dark:text-rose-300': item.status === 'unsupported'}" x-text="item.status"></span>
+        <!-- Collapsible Accordion: Closed by default, opens on click -->
+        <section class="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40" aria-labelledby="bt-diagnostics-heading">
+            <h3>
+                <button
+                    type="button"
+                    id="bt-diagnostics-heading"
+                    @click="diagnosticsOpen = !diagnosticsOpen"
+                    :aria-expanded="diagnosticsOpen.toString()"
+                    aria-controls="bt-diagnostics-content"
+                    class="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500 dark:hover:bg-slate-800/60"
+                >
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-semibold text-slate-900 dark:text-white">Bootstrap to Tailwind conversion diagnostics</span>
+                            <span class="rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300" x-text="diagnostics.length + ' items'"></span>
                         </div>
-                        <p x-show="item.replacement" class="mt-2 font-mono text-xs font-medium text-indigo-700 dark:text-indigo-300" x-text="item.replacement"></p>
-                        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400" x-text="item.message"></p>
-                    </li>
-                </template>
-            </ul>
+                        <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">Click to inspect exact utility matches, responsive grid approximations, and interactive classes preserved for manual migration.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 shrink-0 dark:text-indigo-400">
+                        <span x-text="diagnosticsOpen ? 'Hide details' : 'Show details'"></span>
+                        <svg class="h-4 w-4 transition-transform duration-200" :class="diagnosticsOpen ? 'rotate-180' : ''" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                        </svg>
+                    </span>
+                </button>
+            </h3>
+
+            <div
+                id="bt-diagnostics-content"
+                x-show="diagnosticsOpen"
+                x-cloak
+                role="region"
+                aria-labelledby="bt-diagnostics-heading"
+                class="border-t border-slate-200 p-4 dark:border-slate-800"
+            >
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Filter by confidence status:</span>
+                    <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter class conversion diagnostics">
+                        <template x-for="filter in ['all','exact','approximate','unsupported']" :key="filter">
+                            <button
+                                type="button"
+                                @click="diagnosticFilter = filter"
+                                :aria-pressed="(diagnosticFilter === filter).toString()"
+                                :class="diagnosticFilter === filter ? 'is-active border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'"
+                                class="bt-action cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-semibold capitalize"
+                                x-text="filter === 'all' ? 'All' : filter"
+                            ></button>
+                        </template>
+                    </div>
+                </div>
+                <p x-show="filteredDiagnostics.length === 0" class="mt-3 rounded-lg bg-slate-50 p-3 text-sm text-slate-600 dark:bg-slate-900 dark:text-slate-400" x-text="diagnostics.length === 0 ? 'No Bootstrap-specific classes requiring review were detected.' : 'No diagnostics match this filter.'"></p>
+                <ul class="mt-3 space-y-3" aria-label="Detected class mappings">
+                    <template x-for="item in filteredDiagnostics" :key="item.key">
+                        <li class="bt-diagnostic border-t border-slate-100 pt-3 first:border-0 first:pt-0 dark:border-slate-800">
+                            <div class="flex flex-wrap items-start justify-between gap-2">
+                                <code class="break-all rounded bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-800 dark:bg-slate-800 dark:text-slate-200" x-text="item.original"></code>
+                                <span class="rounded-md px-2 py-1 text-xs font-semibold capitalize" :class="{'bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300': item.status === 'exact', 'bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-300': item.status === 'approximate', 'bg-rose-50 text-rose-800 dark:bg-rose-950 dark:text-rose-300': item.status === 'unsupported'}" x-text="item.status"></span>
+                            </div>
+                            <p x-show="item.replacement" class="mt-2 font-mono text-xs font-medium text-indigo-700 dark:text-indigo-300" x-text="item.replacement"></p>
+                            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400" x-text="item.message"></p>
+                        </li>
+                    </template>
+                </ul>
+            </div>
         </section>
     </section>
 
