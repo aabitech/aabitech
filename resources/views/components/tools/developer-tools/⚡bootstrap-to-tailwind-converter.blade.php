@@ -359,12 +359,12 @@ new class extends Component {
             <div class="overflow-hidden rounded-xl border border-slate-300 bg-white shadow-sm transition-all duration-300 dark:border-slate-700" :style="'width:' + (previewWidth === 'mobile' ? '375px' : previewWidth === 'tablet' ? '768px' : '100%') + ';max-width:100%'">
                 <div class="flex items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-3 py-1.5">
                     <div class="flex items-center gap-1.5"><span class="bt-dot bg-rose-400" aria-hidden="true"></span><span class="bt-dot bg-amber-400" aria-hidden="true"></span><span class="bt-dot bg-emerald-400" aria-hidden="true"></span><span class="ml-1.5 text-xs font-medium text-slate-600" x-text="previewWidth + ' viewport'"></span></div>
-                    <span class="text-[11px] text-slate-400">Sandboxed Tailwind Play CDN</span>
+                    <span class="text-[11px] text-slate-500">Sandboxed Local CSS Engine</span>
                 </div>
-                <iframe title="Sandboxed Tailwind CSS HTML live preview" :srcdoc="previewSrcdoc" sandbox="allow-scripts" class="block h-[30rem] w-full border-0 bg-white" referrerpolicy="no-referrer"></iframe>
+                <iframe title="Sandboxed Tailwind CSS HTML live preview" :srcdoc="previewSrcdoc" sandbox="" class="block h-[30rem] w-full border-0 bg-white" referrerpolicy="no-referrer"></iframe>
             </div>
         </div>
-        <p class="text-xs text-slate-600 dark:text-slate-400">Preview is for visual verification only. Always test converted classes against your own <code>tailwind.config.js</code> or Tailwind v4 <code>@theme</code> tokens.</p>
+        <p class="text-xs text-slate-600 dark:text-slate-400">Preview is rendered locally with AabiTech's built-in Tailwind utility stylesheet (no external CDN scripts). Always test converted classes against your own <code>tailwind.config.js</code> or Tailwind v4 <code>@theme</code> tokens.</p>
     </section>
 
     <section

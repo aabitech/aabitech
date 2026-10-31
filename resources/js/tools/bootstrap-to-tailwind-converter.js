@@ -882,6 +882,307 @@ function getClassMapping(name, bootstrapVersion, tailwindVersion) {
     return null;
 }
 
+/**
+ * Pure client-side Tailwind CSS preview stylesheet compiler.
+ * Eliminates the https://cdn.tailwindcss.com development script and console warning.
+ */
+const PREVIEW_COLORS = {
+    transparent: 'transparent',
+    inherit: 'inherit',
+    current: 'currentColor',
+    black: '#000000',
+    white: '#ffffff',
+    'slate-50': '#f8fafc', 'slate-100': '#f1f5f9', 'slate-200': '#e2e8f0', 'slate-300': '#cbd5e1',
+    'slate-400': '#94a3b8', 'slate-500': '#64748b', 'slate-600': '#475569', 'slate-700': '#334155',
+    'slate-800': '#1e293b', 'slate-900': '#0f172a', 'slate-950': '#020617',
+    'indigo-50': '#eef2ff', 'indigo-100': '#e0e7ff', 'indigo-200': '#c7d2fe', 'indigo-500': '#6366f1',
+    'indigo-600': '#4f46e5', 'indigo-700': '#4338ca', 'indigo-800': '#3730a3', 'indigo-900': '#312e81',
+    'blue-50': '#eff6ff', 'blue-500': '#3b82f6', 'blue-600': '#2563eb', 'blue-700': '#1d4ed8',
+    'green-50': '#f0fdf4', 'green-200': '#bbf7d0', 'green-500': '#22c55e', 'green-600': '#16a34a',
+    'green-700': '#15803d', 'green-900': '#14532d',
+    'emerald-50': '#ecfdf5', 'emerald-200': '#a7f3d0', 'emerald-600': '#059669', 'emerald-700': '#047857',
+    'emerald-900': '#064e3b',
+    'red-50': '#fef2f2', 'red-200': '#fecaca', 'red-500': '#ef4444', 'red-600': '#dc2626',
+    'red-700': '#b91c1c', 'red-900': '#7f1d1d',
+    'rose-50': '#fff1f2', 'rose-200': '#fecdd3', 'rose-600': '#e11d48', 'rose-700': '#be123c',
+    'rose-900': '#881337',
+    'amber-50': '#fffbeb', 'amber-100': '#fef3c7', 'amber-200': '#fde68a', 'amber-400': '#fbbf24',
+    'amber-500': '#f59e0b', 'amber-600': '#d97706', 'amber-900': '#78350f',
+    'cyan-50': '#ecfeff', 'cyan-200': '#a5f3fc', 'cyan-500': '#06b6d4', 'cyan-600': '#0891b2',
+    'cyan-900': '#164e63'
+};
+
+const PREVIEW_SPACING = {
+    '0': '0px', '0.5': '0.125rem', '1': '0.25rem', '1.5': '0.375rem', '2': '0.5rem',
+    '2.5': '0.625rem', '3': '0.75rem', '3.5': '0.875rem', '4': '1rem', '5': '1.25rem',
+    '6': '1.5rem', '7': '1.75rem', '8': '2rem', '9': '2.25rem', '10': '2.5rem',
+    '11': '2.75rem', '12': '3rem', '16': '4rem', '20': '5rem', '24': '6rem', auto: 'auto'
+};
+
+function resolvePreviewColor(token) {
+    if (!token) return null;
+    const [name, alpha] = token.split('/');
+    const hex = PREVIEW_COLORS[name];
+    if (!hex) return null;
+    if (!alpha) return hex;
+    const pct = Number(alpha);
+    if (Number.isNaN(pct) || !hex.startsWith('#') || hex.length !== 7) return hex;
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    return `rgb(${r} ${g} ${b} / ${pct / 100})`;
+}
+
+function resolveBaseTailwindDecls(base) {
+    const staticMap = {
+        hidden: 'display:none', block: 'display:block', inline: 'display:inline',
+        'inline-block': 'display:inline-block', flex: 'display:flex', 'inline-flex': 'display:inline-flex',
+        grid: 'display:grid', table: 'display:table', 'table-row': 'display:table-row',
+        'table-cell': 'display:table-cell', 'flow-root': 'display:flow-root',
+        'sr-only': 'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0',
+        'not-sr-only': 'position:static;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;white-space:normal',
+        'flex-1': 'flex:1 1 0%', 'flex-auto': 'flex:1 1 auto', 'flex-none': 'flex:none',
+        grow: 'flex-grow:1', 'grow-0': 'flex-grow:0', shrink: 'flex-shrink:1', 'shrink-0': 'flex-shrink:0',
+        'flex-row': 'flex-direction:row', 'flex-row-reverse': 'flex-direction:row-reverse',
+        'flex-col': 'flex-direction:column', 'flex-col-reverse': 'flex-direction:column-reverse',
+        'flex-wrap': 'flex-wrap:wrap', 'flex-nowrap': 'flex-wrap:nowrap', 'flex-wrap-reverse': 'flex-wrap:wrap-reverse',
+        'justify-start': 'justify-content:flex-start', 'justify-end': 'justify-content:flex-end',
+        'justify-center': 'justify-content:center', 'justify-between': 'justify-content:space-between',
+        'justify-around': 'justify-content:space-around', 'justify-evenly': 'justify-content:space-evenly',
+        'items-start': 'align-items:flex-start', 'items-end': 'align-items:flex-end',
+        'items-center': 'align-items:center', 'items-baseline': 'align-items:baseline', 'items-stretch': 'align-items:stretch',
+        'content-start': 'align-content:flex-start', 'content-end': 'align-content:flex-end',
+        'content-center': 'align-content:center', 'content-between': 'align-content:space-between',
+        'content-around': 'align-content:space-around', 'content-stretch': 'align-content:stretch',
+        'self-auto': 'align-self:auto', 'self-start': 'align-self:flex-start', 'self-end': 'align-self:flex-end',
+        'self-center': 'align-self:center', 'self-baseline': 'align-self:baseline', 'self-stretch': 'align-self:stretch',
+        'align-baseline': 'vertical-align:baseline', 'align-top': 'vertical-align:top',
+        'align-middle': 'vertical-align:middle', 'align-bottom': 'vertical-align:bottom',
+        'align-text-top': 'vertical-align:text-top', 'align-text-bottom': 'vertical-align:text-bottom',
+        'text-left': 'text-align:left', 'text-center': 'text-align:center', 'text-right': 'text-align:right',
+        'text-justify': 'text-align:justify', 'text-wrap': 'text-wrap:wrap', 'whitespace-nowrap': 'white-space:nowrap',
+        truncate: 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap', 'break-words': 'overflow-wrap:break-word',
+        lowercase: 'text-transform:lowercase', uppercase: 'text-transform:uppercase', capitalize: 'text-transform:capitalize',
+        'no-underline': 'text-decoration-line:none', underline: 'text-decoration-line:underline', 'line-through': 'text-decoration-line:line-through',
+        'underline-offset-1': 'text-underline-offset:1px', 'underline-offset-2': 'text-underline-offset:2px', 'underline-offset-4': 'text-underline-offset:4px',
+        'font-mono': 'font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace',
+        'font-light': 'font-weight:300', 'font-normal': 'font-weight:400', 'font-medium': 'font-weight:500',
+        'font-semibold': 'font-weight:600', 'font-bold': 'font-weight:700', 'font-extrabold': 'font-weight:800',
+        italic: 'font-style:italic', 'not-italic': 'font-style:normal',
+        'text-xs': 'font-size:0.75rem;line-height:1rem', 'text-sm': 'font-size:0.875rem;line-height:1.25rem',
+        'text-base': 'font-size:1rem;line-height:1.5rem', 'text-lg': 'font-size:1.125rem;line-height:1.75rem',
+        'text-xl': 'font-size:1.25rem;line-height:1.75rem', 'text-2xl': 'font-size:1.5rem;line-height:2rem',
+        'text-3xl': 'font-size:1.875rem;line-height:2.25rem', 'text-4xl': 'font-size:2.25rem;line-height:2.5rem',
+        'text-5xl': 'font-size:3rem;line-height:1', 'text-6xl': 'font-size:3.75rem;line-height:1', 'text-7xl': 'font-size:4.5rem;line-height:1',
+        'leading-none': 'line-height:1', 'leading-tight': 'line-height:1.25', 'leading-snug': 'line-height:1.375',
+        'leading-normal': 'line-height:1.5', 'leading-relaxed': 'line-height:1.625', 'tracking-wider': 'letter-spacing:0.05em',
+        'float-left': 'float:left', 'float-right': 'float:right', 'float-none': 'float:none',
+        static: 'position:static', relative: 'position:relative', absolute: 'position:absolute', fixed: 'position:fixed', sticky: 'position:sticky',
+        'inset-x-0': 'left:0px;right:0px',
+        'overflow-auto': 'overflow:auto', 'overflow-hidden': 'overflow:hidden', 'overflow-visible': 'overflow:visible', 'overflow-scroll': 'overflow:scroll',
+        'overflow-x-auto': 'overflow-x:auto', 'overflow-y-auto': 'overflow-y:auto', 'overflow-x-hidden': 'overflow-x:hidden', 'overflow-y-hidden': 'overflow-y:hidden',
+        'overflow-x-visible': 'overflow-x:visible', 'overflow-y-visible': 'overflow-y:visible', 'overflow-x-scroll': 'overflow-x:scroll', 'overflow-y-scroll': 'overflow-y:scroll',
+        visible: 'visibility:visible', invisible: 'visibility:hidden',
+        border: 'border-width:1px', 'border-0': 'border-width:0px', 'border-2': 'border-width:2px',
+        'border-[3px]': 'border-width:3px', 'border-4': 'border-width:4px', 'border-[5px]': 'border-width:5px',
+        'border-t': 'border-top-width:1px', 'border-b': 'border-bottom-width:1px', 'border-l': 'border-left-width:1px', 'border-r': 'border-right-width:1px',
+        'border-s': 'border-inline-start-width:1px', 'border-e': 'border-inline-end-width:1px',
+        'border-t-0': 'border-top-width:0px', 'border-b-0': 'border-bottom-width:0px', 'border-l-0': 'border-left-width:0px', 'border-r-0': 'border-right-width:0px',
+        'border-s-0': 'border-inline-start-width:0px', 'border-e-0': 'border-inline-end-width:0px', 'border-l-4': 'border-left-width:4px',
+        'border-collapse': 'border-collapse:collapse',
+        'rounded-none': 'border-radius:0px', 'rounded-sm': 'border-radius:0.125rem', rounded: 'border-radius:0.25rem',
+        'rounded-md': 'border-radius:0.375rem', 'rounded-lg': 'border-radius:0.5rem', 'rounded-xl': 'border-radius:0.75rem', 'rounded-full': 'border-radius:9999px',
+        'rounded-t': 'border-top-left-radius:0.25rem;border-top-right-radius:0.25rem',
+        'rounded-b': 'border-bottom-left-radius:0.25rem;border-bottom-right-radius:0.25rem',
+        'rounded-l': 'border-top-left-radius:0.25rem;border-bottom-left-radius:0.25rem',
+        'rounded-l-lg': 'border-top-left-radius:0.5rem;border-bottom-left-radius:0.5rem',
+        'rounded-r': 'border-top-right-radius:0.25rem;border-bottom-right-radius:0.25rem',
+        'rounded-s': 'border-start-start-radius:0.25rem;border-end-start-radius:0.25rem',
+        'rounded-e': 'border-start-end-radius:0.25rem;border-end-end-radius:0.25rem',
+        'shadow-none': 'box-shadow:none',
+        'shadow-sm': 'box-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05)',
+        shadow: 'box-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)',
+        'shadow-lg': 'box-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)',
+        'opacity-0': 'opacity:0', 'opacity-25': 'opacity:0.25', 'opacity-50': 'opacity:0.5', 'opacity-75': 'opacity:0.75', 'opacity-100': 'opacity:1',
+        'min-w-0': 'min-width:0px', 'max-w-full': 'max-width:100%', 'max-h-full': 'max-height:100%',
+        'max-w-xl': 'max-width:36rem', 'max-w-3xl': 'max-width:48rem', 'max-w-5xl': 'max-width:64rem', 'max-w-7xl': 'max-width:80rem',
+        'h-screen': 'height:100vh', 'min-h-screen': 'min-height:100vh', 'w-screen': 'width:100vw', 'min-w-screen': 'min-width:100vw',
+        'select-none': 'user-select:none', 'select-all': 'user-select:all', 'select-auto': 'user-select:auto',
+        'pointer-events-none': 'pointer-events:none', 'pointer-events-auto': 'pointer-events:auto',
+        'object-cover': 'object-fit:cover', 'list-none': 'list-style-type:none',
+        'aspect-video': 'aspect-ratio:16 / 9', 'aspect-square': 'aspect-ratio:1 / 1', 'aspect-[4/3]': 'aspect-ratio:4 / 3',
+        'transition-colors': 'transition-property:color,background-color,border-color;transition-duration:150ms',
+        'outline-none': 'outline:2px solid transparent;outline-offset:2px',
+        'ring-2': 'box-shadow:0 0 0 2px rgb(99 102 241 / 0.45)',
+        'bg-gradient-to-b': 'background-image:linear-gradient(to bottom, rgba(255,255,255,0.18), rgba(0,0,0,0.06))',
+        'bg-linear-to-b': 'background-image:linear-gradient(to bottom, rgba(255,255,255,0.18), rgba(0,0,0,0.06))'
+    };
+
+    if (staticMap[base]) return staticMap[base];
+
+    let m;
+    // Spacing: m, p, -m
+    m = base.match(/^(-)?([mp])([trblxyse]?)-([0-9.]+|auto)$/);
+    if (m) {
+        const [, neg, kind, side, key] = m;
+        const raw = PREVIEW_SPACING[key];
+        if (!raw) return null;
+        const val = neg && raw !== '0px' && raw !== 'auto' ? `-${raw}` : raw;
+        const prop = kind === 'm' ? 'margin' : 'padding';
+        const sideMap = {
+            '': [prop], t: [`${prop}-top`], r: [`${prop}-right`], b: [`${prop}-bottom`], l: [`${prop}-left`],
+            x: [`${prop}-left`, `${prop}-right`], y: [`${prop}-top`, `${prop}-bottom`],
+            s: [`${prop}-inline-start`], e: [`${prop}-inline-end`]
+        }[side];
+        return sideMap ? sideMap.map((p) => `${p}:${val}`).join(';') : null;
+    }
+
+    // Gap
+    m = base.match(/^gap(?:-(x|y))?-([0-9.]+)$/);
+    if (m) {
+        const val = PREVIEW_SPACING[m[2]];
+        if (!val) return null;
+        const prop = m[1] === 'x' ? 'column-gap' : m[1] === 'y' ? 'row-gap' : 'gap';
+        return `${prop}:${val}`;
+    }
+
+    // Width & Height
+    m = base.match(/^(w|h)-(.+)$/);
+    if (m) {
+        const prop = m[1] === 'w' ? 'width' : 'height';
+        const valKey = m[2];
+        const fracMap = {
+            full: '100%', auto: 'auto', '1/2': '50%', '1/3': '33.333333%', '2/3': '66.666667%',
+            '1/4': '25%', '3/4': '75%', '1/6': '16.666667%', '5/6': '83.333333%',
+            '1/12': '8.333333%', '5/12': '41.666667%', '7/12': '58.333333%', '11/12': '91.666667%'
+        };
+        const resolved = fracMap[valKey] || PREVIEW_SPACING[valKey];
+        return resolved ? `${prop}:${resolved}` : null;
+    }
+
+    // Colors: text-*, bg-*, border-*
+    m = base.match(/^(text|bg|border)-([a-z]+(?:-\d+)?(?:\/\d+)?)$/);
+    if (m) {
+        const color = resolvePreviewColor(m[2]);
+        if (!color) return null;
+        const prop = m[1] === 'text' ? 'color' : m[1] === 'bg' ? 'background-color' : 'border-color';
+        return `${prop}:${color}`;
+    }
+
+    // Order
+    m = base.match(/^order-(first|last|0|1|2|3|4|5)$/);
+    if (m) {
+        const val = m[1] === 'first' ? '-9999' : m[1] === 'last' ? '9999' : m[1];
+        return `order:${val}`;
+    }
+
+    // Z-index
+    m = base.match(/^(-)?z-(0|10|20|30|40|50)$/);
+    if (m) return `z-index:${m[1] ? '-' : ''}${m[2]}`;
+
+    // Inset: top, bottom, start, end
+    m = base.match(/^(top|bottom|start|end)-(0|1\/2|full)$/);
+    if (m) {
+        const prop = m[1] === 'start' ? 'inset-inline-start' : m[1] === 'end' ? 'inset-inline-end' : m[1];
+        const val = m[2] === '0' ? '0px' : m[2] === '1/2' ? '50%' : '100%';
+        return `${prop}:${val}`;
+    }
+
+    return null;
+}
+
+function buildTailwindPreviewCss(html) {
+    const classSet = new Set();
+    const classAttrRegex = /\bclass\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
+    for (const match of String(html || '').matchAll(classAttrRegex)) {
+        const raw = match[1] ?? match[2] ?? '';
+        raw.split(/\s+/).filter(Boolean).forEach((cls) => classSet.add(cls));
+    }
+
+    const baseRules = [];
+    const mediaBuckets = { sm: [], md: [], lg: [], xl: [], '2xl': [], print: [] };
+    const mediaQueries = {
+        sm: '@media (min-width: 640px)',
+        md: '@media (min-width: 768px)',
+        lg: '@media (min-width: 1024px)',
+        xl: '@media (min-width: 1280px)',
+        '2xl': '@media (min-width: 1536px)',
+        print: '@media print'
+    };
+
+    const escapeSelector = (cls) => cls.replace(/([^a-zA-Z0-9_-])/g, '\\$1');
+
+    for (const token of classSet) {
+        // Special composite table/list utilities
+        if (token === 'even:[&_tbody_tr]:bg-slate-50') {
+            baseRules.push(`.${escapeSelector(token)} tbody tr:nth-child(even){background-color:#f8fafc}`);
+            continue;
+        }
+        if (token === '[&_tbody_tr:hover]:bg-slate-100/80') {
+            baseRules.push(`.${escapeSelector(token)} tbody tr:hover{background-color:rgb(241 245 249 / 0.8)}`);
+            continue;
+        }
+        if (token === '[&_td]:border') {
+            baseRules.push(`.${escapeSelector(token)} td{border-width:1px}`);
+            continue;
+        }
+        if (token === '[&_td]:border-slate-200') {
+            baseRules.push(`.${escapeSelector(token)} td{border-color:#e2e8f0}`);
+            continue;
+        }
+        if (token === '[&_th]:border') {
+            baseRules.push(`.${escapeSelector(token)} th{border-width:1px}`);
+            continue;
+        }
+        if (token === '[&_th]:border-slate-200') {
+            baseRules.push(`.${escapeSelector(token)} th{border-color:#e2e8f0}`);
+            continue;
+        }
+        if (token === 'divide-y') {
+            baseRules.push(`.${escapeSelector(token)} > :not([hidden]) ~ :not([hidden]){border-top-width:1px}`);
+            continue;
+        }
+        if (token === 'divide-slate-200') {
+            baseRules.push(`.${escapeSelector(token)} > :not([hidden]) ~ :not([hidden]){border-color:#e2e8f0}`);
+            continue;
+        }
+
+        const parts = token.split(':');
+        const base = parts.pop();
+        let mediaKey = null;
+        let pseudo = '';
+
+        for (const prefix of parts) {
+            if (mediaBuckets[prefix]) mediaKey = prefix;
+            else if (prefix === 'hover') pseudo += ':hover';
+            else if (prefix === 'focus') pseudo += ':focus';
+        }
+
+        const decls = resolveBaseTailwindDecls(base);
+        if (!decls) continue;
+
+        const rule = `.${escapeSelector(token)}${pseudo}{${decls}}`;
+        if (mediaKey) mediaBuckets[mediaKey].push(rule);
+        else baseRules.push(rule);
+    }
+
+    const mediaCss = Object.entries(mediaBuckets)
+        .filter(([, rules]) => rules.length > 0)
+        .map(([key, rules]) => `${mediaQueries[key]}{${rules.join('')}}`)
+        .join('');
+
+    return [
+        '*,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e2e8f0}',
+        'body{margin:0;padding:1rem;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5;color:#0f172a;background:#ffffff}',
+        'h1,h2,h3,h4,h5,h6,p,figure,blockquote{margin:0}',
+        'a{color:inherit;text-decoration:inherit}',
+        'button,input,select,textarea{font:inherit;color:inherit;margin:0}',
+        'table{text-indent:0;border-color:inherit;border-collapse:collapse}',
+        baseRules.join(''),
+        mediaCss
+    ].join('');
+}
+
 function bootstrapToTailwindConverter() {
     return {
         bootstrapVersion: '5',
@@ -1107,7 +1408,8 @@ function bootstrapToTailwindConverter() {
                 .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
                 .replace(/\s(srcdoc|formaction)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
                 .replace(/javascript\s*:/gi, '');
-            return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.tailwindcss.com"><\/script><style>body{font-family:ui-sans-serif,system-ui;padding:1rem;color:#0f172a}*{box-sizing:border-box}</style></head><body>${safeOutput}</body></html>`;
+            const compiledCss = buildTailwindPreviewCss(safeOutput);
+            return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${compiledCss}</style></head><body>${safeOutput}</body></html>`;
         },
 
         loadExample() {
